@@ -114,6 +114,7 @@ export interface ShellRouterContract<V extends string = BaseView> {
   viewTitles: Record<V, string>;
   viewPaths: Record<V, string>;
   viewPermissions: Partial<Record<V, string>>;
+  activeMenuMap?: Partial<Record<V, V>>;
   topViewSwitches?: Array<{ views: [V, V]; labels: [string, string] }>;
   quickActions?: Array<QuickActionEntry<V>>;
   recentSearchEntries?: Array<RecentSearchEntry<V>>;

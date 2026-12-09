@@ -50,7 +50,8 @@ export function LayoutSideMenu<V extends string = BaseView>({
   operatorName,
   onOpenProfile,
 }: LayoutSideMenuProps<V>) {
-  const activeSection = contract.sectionMap[view];
+  const activeMenuView = contract.activeMenuMap?.[view] ?? view;
+  const activeSection = contract.sectionMap[activeMenuView] ?? contract.sectionMap[view];
   const { userInfo } = useAuthStore();
   const { hasPerm, roleLabel } = usePermission();
   const publicSettings = usePublicSettings();
@@ -277,7 +278,7 @@ export function LayoutSideMenu<V extends string = BaseView>({
                             type="button"
                             key={child.view}
                             className={`flex items-center justify-between gap-1.5 ${
-                              view === child.view ? 'current' : ''
+                              activeMenuView === child.view ? 'current' : ''
                             }`}
                             onClick={() => {
                               onView(child.view);

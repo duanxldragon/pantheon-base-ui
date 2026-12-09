@@ -335,6 +335,11 @@ export const baseInitialNotifications: Array<NotificationItem<BaseView>> = [
   },
 ];
 
+export const baseActiveMenuMap: Partial<Record<BaseView, BaseView>> = {
+  sysUserDetail: 'sysUsers',
+  sysSettingGroup: 'sysSettings',
+};
+
 export const baseShellRouterContract: ShellRouterContract<BaseView> = {
   homeView: 'dashboard',
   navItems: baseNavItems,
@@ -343,4 +348,5 @@ export const baseShellRouterContract: ShellRouterContract<BaseView> = {
   viewTitles: baseViewTitles,
   viewPaths: baseViewPaths,
   viewPermissions: baseViewPermissions,
+  activeMenuMap: baseActiveMenuMap,
 };
