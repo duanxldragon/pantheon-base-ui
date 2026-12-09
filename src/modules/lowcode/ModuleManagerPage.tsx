@@ -54,26 +54,26 @@ export const INITIAL_DYNAMIC_MODULES: DynamicModuleRecord[] = [
     updatedAt: '2026-12-01 09:00:00',
   },
   {
-    id: 'mod-oncall-roster',
-    code: 'biz-oncall-roster',
-    name: '值班排班台账 (动态生成示例)',
+    id: 'mod-enterprise-notice',
+    code: 'biz-notice-board',
+    name: '企业公告与通知发布',
     kind: 'dynamic_generated',
-    layer: 'business/oncall',
-    tableName: 'biz_oncall_rosters',
-    routePrefix: '/business/oncall-roster',
-    permPrefix: 'business:oncall-roster:*',
+    layer: 'business/notice',
+    tableName: 'biz_notices',
+    routePrefix: '/business/notice',
+    permPrefix: 'business:notice:*',
     status: 'mounted',
     updatedAt: '2026-12-08 16:45:10',
   },
   {
-    id: 'mod-change-window',
-    code: 'biz-change-window',
-    name: '封网变更窗口审批单',
+    id: 'mod-approval-ticket',
+    code: 'biz-approval-ticket',
+    name: '通用流程审批单据',
     kind: 'dynamic_generated',
-    layer: 'business/change',
-    tableName: 'biz_change_windows',
-    routePrefix: '/business/change-window',
-    permPrefix: 'business:change-window:*',
+    layer: 'business/approval',
+    tableName: 'biz_approval_tickets',
+    routePrefix: '/business/approval-ticket',
+    permPrefix: 'business:approval-ticket:*',
     status: 'unmounted',
     updatedAt: '2026-12-07 14:20:00',
   },
@@ -110,8 +110,8 @@ export const ModuleManagerPage: React.FC<ModuleManagerPageProps> = ({
 
   return (
     <PageContainer
-      title="动态模块管理 (/system/modules)"
-      description="对齐 pantheon-base lowcode/dynamicmodule/ModuleManager：统一治理底座内置模块、业务扩展模块与低代码生成模块的注册、卸载、注册表修复与彻底清理。"
+      title="动态模块管理"
+      description="统一管理底座内置模块、业务静态扩展与低代码生成模块的挂载状态及注册表一致性。"
       actions={
         <>
           <button
@@ -120,8 +120,8 @@ export const ModuleManagerPage: React.FC<ModuleManagerPageProps> = ({
             disabled={!canWrite}
             onClick={() =>
               onToast(
-                '模块注册表修复完成 (repairRegistries)',
-                '菜单种子、权限码目录与静态路由注册表一致性校验 0 漂移',
+                '模块注册表修复完成',
+                '菜单种子、权限码目录与路由注册表一致性校验零漂移',
               )
             }
           >
@@ -300,7 +300,7 @@ export const ModuleManagerPage: React.FC<ModuleManagerPageProps> = ({
 
       <SecondaryVerifyModal
         visible={Boolean(purgeTarget)}
-        actionTitle="彻底清理动态模块 (purgeModule)"
+        actionTitle="彻底清理动态模块"
         targetDescription={
           purgeTarget
             ? `即将永久移除动态模块「${purgeTarget.name} (${purgeTarget.code})」的菜单种子、权限码与模块注册元数据。`

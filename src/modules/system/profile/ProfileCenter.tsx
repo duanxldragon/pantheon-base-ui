@@ -36,8 +36,8 @@ const ProfileCenter: React.FC<ProfileCenterProps> = ({
 
   return (
     <PageContainer
-      title="个人中心 (/system/profile)"
-      description="对齐 pantheon-base ProfileCenter：管理当前操作员基本资料、联系方式与快捷安全入口。"
+      title="个人中心"
+      description="维护当前登录操作员的显示名称、联系信息与快捷安全设置。"
       actions={
         <>
           <button type="button" className="btn" onClick={onLockScreen}>

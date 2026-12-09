@@ -168,8 +168,8 @@ export function MenuListPage<V extends string = BaseView>({
 
   return (
     <PageContainer
-      title="菜单与组件契约 (/system/menu)"
-      description="对齐 pantheon-base MenuList：统一管理 M 目录 / C 菜单 / F 按钮权限树，并实时校验 componentRegistry 注册表绑定状态。"
+      title="菜单管理"
+      description="维护目录、页面菜单与按钮权限节点树，并校验前端组件注册表绑定完整性。"
       actions={
         <>
           <button
@@ -201,15 +201,6 @@ export function MenuListPage<V extends string = BaseView>({
         </>
       }
     >
-      <GovernanceSummaryBar
-        metrics={[
-          { label: '已注册组件键', value: allRegisteredSet.size, tone: 'ok' },
-          { label: 'Pantheon Base 底座键', value: baseFoundationComponentKeys.length },
-          { label: '业务扩展 Overlay 键', value: extraRegisteredComponentKeys.length },
-          { label: '断链 / 孤儿菜单', value: 0, tone: 'ok' },
-        ]}
-      />
-
       <PageSplitLayout
         railWidth={310}
         railCollapsed={!rail.expanded}

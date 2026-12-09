@@ -18,12 +18,12 @@ interface DeptNodeRow {
 }
 
 const INITIAL_DEPTS: DeptNodeRow[] = [
-  { id: 'D-100', name: 'Pantheon 技术与基础架构中心', level: 0, leader: 'Administrator', members: 44, posts: 4, status: '正常' },
-  { id: 'D-110', name: '平台架构与 SRE 部', level: 1, leader: '陈拓 (k8s_oncall)', members: 14, posts: 2, status: '正常' },
-  { id: 'D-120', name: '订单核心交付组', level: 1, leader: '王晨 (order_ops)', members: 12, posts: 2, status: '正常' },
-  { id: 'D-130', name: '支付结算运维组', level: 1, leader: '林峰 (payment_sre)', members: 10, posts: 2, status: '正常' },
+  { id: 'D-100', name: '集团数字化与企业技术总部', level: 0, leader: 'Administrator', members: 44, posts: 4, status: '正常' },
+  { id: 'D-110', name: '平台技术与架构中心', level: 1, leader: '陈拓 (chentuo)', members: 14, posts: 2, status: '正常' },
+  { id: 'D-120', name: '产品与数字化运营部', level: 1, leader: '陈明 (chenming)', members: 12, posts: 2, status: '正常' },
+  { id: 'D-130', name: '企业客户交付部', level: 1, leader: '林峰 (linfeng)', members: 10, posts: 2, status: '正常' },
   { id: 'D-140', name: '内控与安全合规部', level: 1, leader: '赵敏 (sec_auditor)', members: 8, posts: 1, status: '正常' },
-  { id: 'D-150', name: '边缘创新实验室', level: 1, leader: '许航 (iot_dev)', members: 3, posts: 0, status: '待补岗位' },
+  { id: 'D-150', name: '数字化创新实验室', level: 1, leader: '许航 (xuhang)', members: 3, posts: 0, status: '待补岗位' },
 ];
 
 export interface DeptListPageProps {
@@ -42,8 +42,8 @@ export const DeptListPage: React.FC<DeptListPageProps> = ({ onToast }) => {
 
   return (
     <PageContainer
-      title="部门管理 (/system/dept)"
-      description="对齐 pantheon-base DeptList + DeptOrgTab：维护企业部门层级树、组织架构拓扑视图与部门治理待办。"
+      title="部门管理"
+      description="维护企业组织层级树、部门负责人及组织架构图视图。"
       actions={
         <>
           <button
@@ -73,19 +73,6 @@ export const DeptListPage: React.FC<DeptListPageProps> = ({ onToast }) => {
         </>
       }
     >
-      <GovernanceSummaryBar
-        metrics={[
-          { label: '组织部门数', value: depts.length },
-          { label: '在岗总人数', value: 47, tone: 'ok' },
-          {
-            label: '无岗位待办部门',
-            value: depts.filter((d) => d.posts === 0).length,
-            tone: depts.some((d) => d.posts === 0) ? 'warn' : 'ok',
-          },
-          { label: '缺负责人部门', value: 0, tone: 'ok' },
-        ]}
-      />
-
       <section className="panel">
         <div className="tab-bar px-4 pt-2">
           <button
@@ -95,7 +82,7 @@ export const DeptListPage: React.FC<DeptListPageProps> = ({ onToast }) => {
           >
             <span className="inline-flex items-center gap-1.5">
               <Building2 size={13} />
-              部门层级树 (DeptList)
+              部门层级树 ({depts.length})
             </span>
           </button>
           <button
@@ -105,7 +92,7 @@ export const DeptListPage: React.FC<DeptListPageProps> = ({ onToast }) => {
           >
             <span className="inline-flex items-center gap-1.5">
               <Network size={13} />
-              组织架构图 (DeptOrgTab)
+              组织架构图
             </span>
           </button>
         </div>
@@ -231,7 +218,7 @@ export const DeptListPage: React.FC<DeptListPageProps> = ({ onToast }) => {
               type="text"
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
-              placeholder="云原生数据库组"
+              placeholder="企业应用架构组"
             />
           </label>
           <label className="form-field m-0">
@@ -240,7 +227,7 @@ export const DeptListPage: React.FC<DeptListPageProps> = ({ onToast }) => {
               type="text"
               value={newLeader}
               onChange={(e) => setNewLeader(e.target.value)}
-              placeholder="林峰 (payment_sre)"
+              placeholder="林峰 (linfeng)"
             />
           </label>
         </div>

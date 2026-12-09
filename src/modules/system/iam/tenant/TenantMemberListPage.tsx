@@ -21,10 +21,10 @@ interface TenantMemberBinding {
 }
 
 const INITIAL_BINDINGS: TenantMemberBinding[] = [
-  { id: 'tm-1', tenantId: 'tn-order', tenantName: '订单中心租户', username: 'order_ops', nickname: '王晨', tenantRole: '租户管理员', joinedAt: '2026-06-10 10:00:00' },
-  { id: 'tm-2', tenantId: 'tn-order', tenantName: '订单中心租户', username: 'k8s_oncall', nickname: '陈拓', tenantRole: '基础设施协作者', joinedAt: '2026-08-14 14:20:00' },
-  { id: 'tm-3', tenantId: 'tn-pay', tenantName: '支付清结算租户', username: 'payment_sre', nickname: '林峰', tenantRole: '租户管理员', joinedAt: '2026-06-18 09:30:00' },
-  { id: 'tm-4', tenantId: 'tn-member', tenantName: '会员增长租户', username: 'growth_lead', nickname: '陈瑶', tenantRole: '租户管理员', joinedAt: '2026-09-02 11:15:00' },
+  { id: 'tm-1', tenantId: 'tn-order', tenantName: '华东企业旗舰租户', username: 'chenming', nickname: '陈明', tenantRole: '租户管理员', joinedAt: '2026-06-10 10:00:00' },
+  { id: 'tm-2', tenantId: 'tn-order', tenantName: '华东企业旗舰租户', username: 'chentuo', nickname: '陈拓', tenantRole: '技术架构协作者', joinedAt: '2026-08-14 14:20:00' },
+  { id: 'tm-3', tenantId: 'tn-pay', tenantName: '华南数字商业租户', username: 'linfeng', nickname: '林峰', tenantRole: '租户管理员', joinedAt: '2026-06-18 09:30:00' },
+  { id: 'tm-4', tenantId: 'tn-member', tenantName: '创新业务专业租户', username: 'chenyao', nickname: '陈瑶', tenantRole: '租户管理员', joinedAt: '2026-09-02 11:15:00' },
 ];
 
 export interface TenantMemberListPageProps {
@@ -57,8 +57,8 @@ export const TenantMemberListPage: React.FC<TenantMemberListPageProps> = ({
 
   return (
     <PageContainer
-      title="租户成员管理 (/system/tenant-ops/member)"
-      description="对齐 pantheon-base TenantMemberList：支持按租户过滤成员席位、跨租户授权添加成员与移除席位。"
+      title="租户成员管理"
+      description="按租户检索成员授权关系，支持跨租户分配席位角色与移除成员。"
       actions={
         <button
           type="button"
@@ -70,19 +70,6 @@ export const TenantMemberListPage: React.FC<TenantMemberListPageProps> = ({
         </button>
       }
     >
-      <GovernanceSummaryBar
-        metrics={[
-          { label: '成员授权关系', value: rows.length },
-          { label: '覆盖租户', value: SHARED_TENANTS.length },
-          {
-            label: '租户管理员数',
-            value: rows.filter((r) => r.tenantRole === '租户管理员').length,
-            tone: 'ok',
-          },
-          { label: '跨租户协作席位', value: 1 },
-        ]}
-      />
-
       <section className="panel">
         <SearchToolbar
           value={query}

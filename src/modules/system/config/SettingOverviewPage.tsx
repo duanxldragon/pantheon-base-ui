@@ -152,8 +152,8 @@ export const SettingOverviewPage: React.FC<SettingOverviewPageProps> = ({
 
   return (
     <PageContainer
-      title="系统参数总览 (/system/setting)"
-      description="对齐 pantheon-base system/setting/SettingOverviewPage：按业务分组管理公开壳层配置、安全策略与加密参数，点击任意分组下钻编辑。"
+      title="系统参数设置"
+      description="按领域分组管理站点品牌、认证安全策略、会话超时与审计保留期，点击任意分组进入明细配置。"
       actions={
         <button
           type="button"
@@ -234,7 +234,7 @@ export const SettingOverviewPage: React.FC<SettingOverviewPageProps> = ({
       <div className="card">
         <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-2.5">
           <span className="text-[13px] font-semibold text-[var(--ink)]">
-            最近参数变更记录 (SettingAuditCard)
+            最近参数变更记录
           </span>
           <span className="mono text-[11px] text-[var(--muted-2)]">
             加密值自动以版本号掩码审计

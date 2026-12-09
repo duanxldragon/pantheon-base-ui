@@ -65,9 +65,9 @@ const INITIAL_GLOBAL_SESSIONS: GlobalSessionRecord[] = [
   {
     id: 'gs-103',
     tokenPreview: 'jti_7a31e09c55d12f08',
-    username: 'k8s_oncall',
+    username: 'chentuo',
     nickname: '陈拓',
-    roleLabel: '容器平台 SRE',
+    roleLabel: '平台技术架构师',
     tenantName: '平台全局',
     ip: '172.18.92.14',
     osBrowser: 'Ubuntu 24.04 · Firefox 134',
@@ -95,10 +95,10 @@ const INITIAL_GLOBAL_SESSIONS: GlobalSessionRecord[] = [
   {
     id: 'gs-105',
     tokenPreview: 'jti_6d04c18a92b77e53',
-    username: 'payment_sre',
+    username: 'linfeng',
     nickname: '林峰',
-    roleLabel: '支付核心运维',
-    tenantName: '支付清结算租户',
+    roleLabel: '租户管理员',
+    tenantName: '华南数字商业租户',
     ip: '10.24.7.21',
     osBrowser: 'macOS 15 · Arc',
     userAgentRaw: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 15_1) AppleWebKit/537.36',
@@ -138,8 +138,8 @@ export const SessionListPage: React.FC<SessionListPageProps> = ({ onToast }) => 
 
   return (
     <PageContainer
-      title="在线会话管理 (/system/session)"
-      description="对齐 pantheon-base SessionList + SessionDetailModal：支持客户端 UA 解析、会话详情检视、空闲会话清理、导出与批量吊销。"
+      title="在线会话"
+      description="检视全平台活跃访问令牌与终端环境，支持清理超期空闲会话与强制下线。"
       actions={
         <>
           {canWrite && (
@@ -167,19 +167,6 @@ export const SessionListPage: React.FC<SessionListPageProps> = ({ onToast }) => 
         </>
       }
     >
-      <GovernanceSummaryBar
-        metrics={[
-          { label: '当前在线会话', value: rows.length },
-          { label: '管理员会话', value: rows.filter((r) => r.username === 'admin').length },
-          {
-            label: '跨网段接入',
-            value: rows.filter((r) => r.risk === 'cross_subnet').length,
-            tone: rows.some((r) => r.risk === 'cross_subnet') ? 'warn' : 'ok',
-          },
-          { label: '空闲待回收', value: rows.filter((r) => r.risk === 'idle').length },
-        ]}
-      />
-
       <section className="panel">
         <SearchToolbar
           value={query}

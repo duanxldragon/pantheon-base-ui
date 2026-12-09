@@ -147,8 +147,8 @@ export const OperationLogListPage: React.FC<OperationLogListPageProps> = ({
 
   return (
     <PageContainer
-      title="操作审计日志 (/system/operation-log)"
-      description="对齐 pantheon-base system/audit/OperationLogList：全量记录后台写操作请求与响应报文（敏感字段强制 [REDACTED] 脱敏）。"
+      title="操作审计日志"
+      description="记录全平台写操作请求与响应摘要，所有密码、密钥与令牌字段均自动脱敏。"
       actions={
         <button
           type="button"
@@ -162,19 +162,6 @@ export const OperationLogListPage: React.FC<OperationLogListPageProps> = ({
         </button>
       }
     >
-      <GovernanceSummaryBar
-        metrics={[
-          { label: '近期写操作审计', value: `${logs.length} 条` },
-          {
-            label: '403 越权拦截',
-            value: `${logs.filter((l) => l.statusCode === 403).length} 次`,
-            tone: 'warn',
-          },
-          { label: '归档保留策略', value: `${settings.auditRetentionDays} 天` },
-          { label: '报文凭据脱敏', value: '100% [REDACTED]', tone: 'ok' },
-        ]}
-      />
-
       <GovernanceCleanupBar
         resourceLabel="操作审计"
         retentionDays={settings.auditRetentionDays}

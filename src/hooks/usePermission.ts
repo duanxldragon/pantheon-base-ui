@@ -9,7 +9,9 @@ export function usePermission() {
     (perm?: string): boolean => {
       if (!perm) return true;
       if (isAdmin) return true;
-      return userInfo.perms.includes(perm);
+      if (userInfo.perms.includes(perm)) return true;
+      const domain = perm.split(':')[0];
+      return Boolean(domain && userInfo.perms.includes(`${domain}:*:*`));
     },
     [isAdmin, userInfo.perms],
   );

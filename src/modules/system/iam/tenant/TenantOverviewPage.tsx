@@ -24,10 +24,10 @@ const INITIAL_PLANS: PlanDefinition[] = [
 ];
 
 export const SHARED_TENANTS = [
-  { id: 'tn-order', viewpointKey: 'tenant-order', name: '订单中心租户', plan: 'Enterprise' as const, adminUser: 'order_ops (王晨)', membersUsed: 18, membersLimit: 30, deptsUsed: 4, rolesUsed: 5, status: 'active' as const },
-  { id: 'tn-pay', viewpointKey: 'tenant-payment', name: '支付清结算租户', plan: 'Enterprise' as const, adminUser: 'payment_sre (林峰)', membersUsed: 12, membersLimit: 25, deptsUsed: 3, rolesUsed: 4, status: 'active' as const },
-  { id: 'tn-member', viewpointKey: 'tenant-member', name: '会员增长租户', plan: 'Pro' as const, adminUser: 'growth_lead (陈瑶)', membersUsed: 9, membersLimit: 15, deptsUsed: 2, rolesUsed: 3, status: 'active' as const },
-  { id: 'tn-edge', viewpointKey: 'tenant-edge', name: '边缘沙箱租户', plan: 'Starter' as const, adminUser: 'iot_dev (许航)', membersUsed: 5, membersLimit: 5, deptsUsed: 1, rolesUsed: 2, status: 'active' as const },
+  { id: 'tn-order', viewpointKey: 'tenant-order', name: '华东企业旗舰租户', plan: 'Enterprise' as const, adminUser: 'chenming (陈明)', membersUsed: 18, membersLimit: 30, deptsUsed: 4, rolesUsed: 5, status: 'active' as const },
+  { id: 'tn-pay', viewpointKey: 'tenant-payment', name: '华南数字商业租户', plan: 'Enterprise' as const, adminUser: 'linfeng (林峰)', membersUsed: 12, membersLimit: 25, deptsUsed: 3, rolesUsed: 4, status: 'active' as const },
+  { id: 'tn-member', viewpointKey: 'tenant-member', name: '创新业务专业租户', plan: 'Pro' as const, adminUser: 'chenyao (陈瑶)', membersUsed: 9, membersLimit: 15, deptsUsed: 2, rolesUsed: 3, status: 'active' as const },
+  { id: 'tn-edge', viewpointKey: 'tenant-edge', name: '生态伙伴沙箱租户', plan: 'Starter' as const, adminUser: 'xuhang (许航)', membersUsed: 5, membersLimit: 5, deptsUsed: 1, rolesUsed: 2, status: 'active' as const },
 ];
 
 export interface TenantOverviewPageProps {
@@ -48,8 +48,8 @@ export const TenantOverviewPage: React.FC<TenantOverviewPageProps> = ({
 
   return (
     <PageContainer
-      title="租户运营概览 (/system/tenant-ops/overview)"
-      description="对齐 pantheon-base TenantOverview + TenantPlanMatrix + TenantPlanEditor：统一检视多租户总体规模、套餐能力矩阵及配额水位。"
+      title="租户运营概览"
+      description="统一检视多租户总体席位规模、三档套餐能力矩阵及各租户配额水位。"
       actions={
         <>
           <button

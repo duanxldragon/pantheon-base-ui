@@ -108,8 +108,8 @@ export const SettingGroupPage: React.FC<SettingGroupPageProps> = ({
 
   return (
     <PageContainer
-      title={`分组参数配置 · ${activeMeta.title} (/system/setting/${activeMeta.key})`}
-      description="对齐 pantheon-base system/setting/SettingGroupPage 二级路由页：支持实时联动壳层状态与只写加密参数轮换。"
+      title={`参数配置 · ${activeMeta.title}`}
+      description="修改公开参数将实时联动当前控制台壳层，加密参数采用只写轮换且不回显明文。"
       actions={
         <>
           <button type="button" className="btn" onClick={onBack}>

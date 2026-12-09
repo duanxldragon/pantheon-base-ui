@@ -100,8 +100,8 @@ export const SecurityEventListPage: React.FC<SecurityEventListPageProps> = ({
 
   return (
     <PageContainer
-      title="安全风险事件 (/system/security-event)"
-      description="对齐 pantheon-base SecurityEventList：支持风险确认处置 (acknowledge)、归档清理与 CSV 导出。"
+      title="安全事件"
+      description="汇聚防爆破封禁、越权拦截与异常认证风险，支持人工复核确认与超期归档。"
       actions={
         <>
           <button

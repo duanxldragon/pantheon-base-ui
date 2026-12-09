@@ -155,12 +155,12 @@ export const SecurityCenter: React.FC<SecurityCenterProps> = ({ onView, onToast 
 
   return (
     <PageContainer
-      title="账户安全中心 (/auth/security)"
-      description="对齐 pantheon-base SecurityCenter：TOTP 双因素认证、应急恢复码、密码策略修改、个人活跃设备与本人登录审计。"
+      title="账户安全中心"
+      description="管理当前账号 TOTP 双因素认证、一次性应急恢复码、登录密码与活跃设备会话。"
       actions={
         <>
           <button type="button" className="btn" onClick={() => onView('loginLogs')}>
-            全局登录日志
+            登录日志
           </button>
           <GovernanceRailToggleButton
             expanded={rail.expanded}
@@ -170,19 +170,6 @@ export const SecurityCenter: React.FC<SecurityCenterProps> = ({ onView, onToast 
         </>
       }
     >
-      <GovernanceSummaryBar
-        metrics={[
-          {
-            label: 'TOTP 多因子',
-            value: userInfo.mfaEnabled ? '已保护' : '未绑定',
-            tone: userInfo.mfaEnabled ? 'ok' : 'warn',
-          },
-          { label: '本人活跃会话', value: sessions.length },
-          { label: '密码最小长度', value: `${publicSettings.passwordMinLength} 位`, tone: 'ok' },
-          { label: '二次验证 TTL', value: '5 分钟' },
-        ]}
-      />
-
       <PageSplitLayout
         railWidth={310}
         railCollapsed={!rail.expanded}

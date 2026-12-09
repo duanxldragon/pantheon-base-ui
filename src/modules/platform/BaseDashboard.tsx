@@ -43,7 +43,7 @@ const DOMAIN_CARDS: Array<{
   },
   {
     key: 'org',
-    title: '组织与岗位 (system/org)',
+    title: '组织与岗位',
     metric: '5 部门 · 4 岗位 · 44 成员',
     status: '1 项待办',
     icon: <Building2 size={15} className="text-[var(--primary)]" />,
@@ -51,7 +51,7 @@ const DOMAIN_CARDS: Array<{
   },
   {
     key: 'tenant',
-    title: '多租户运营 (system/tenant)',
+    title: '多租户运营',
     metric: '4 活跃租户 · 3 档套餐矩阵',
     status: '配额受控',
     icon: <Building size={15} className="text-[var(--primary)]" />,
@@ -59,7 +59,7 @@ const DOMAIN_CARDS: Array<{
   },
   {
     key: 'security',
-    title: '安全与会话 (system/auth)',
+    title: '安全与会话',
     metric: '5 在线会话 · 2 待处理风险',
     status: '需关注',
     icon: <ShieldCheck size={15} className="text-amber-600" />,
@@ -105,7 +105,7 @@ const GOVERNANCE_TODOS: Array<{
     id: 'td-2',
     scope: 'IAM 用户',
     issue: '高权限账号未绑定 TOTP MFA',
-    targetName: '@payment_sre (林峰)',
+    targetName: '@linfeng (林峰)',
     actionLabel: '去核查',
     tone: 'warn',
     targetView: 'sysUsers',
@@ -113,8 +113,8 @@ const GOVERNANCE_TODOS: Array<{
   {
     id: 'td-3',
     scope: '部门治理',
-    issue: '新设二级试验组暂未关联岗位',
-    targetName: '边缘创新实验室 (D-150)',
+    issue: '新设二级部门暂未关联岗位',
+    targetName: '数字化创新实验室 (D-150)',
     actionLabel: '补岗位',
     tone: 'warn',
     targetView: 'sysPosts',
@@ -123,9 +123,9 @@ const GOVERNANCE_TODOS: Array<{
 
 const RECENT_LOGINS = [
   { user: 'admin', ip: '10.24.1.18', client: 'Windows 11 · Edge 135', mfa: 'TOTP', status: '成功', time: '2026-12-09 09:02:14' },
-  { user: 'order_ops', ip: '10.24.6.45', client: 'macOS 15 · Chrome 135', mfa: 'TOTP', status: '成功', time: '2026-12-09 08:54:09' },
+  { user: 'chenming', ip: '10.24.6.45', client: 'macOS 15 · Chrome 135', mfa: 'TOTP', status: '成功', time: '2026-12-09 08:54:09' },
   { user: 'sec_auditor', ip: '10.24.3.90', client: 'Windows 11 · Chrome 135', mfa: 'OIDC', status: '成功', time: '2026-12-09 08:50:19' },
-  { user: 'legacy_deploy', ip: '192.168.140.88', client: 'Linux · curl/8.5.0', mfa: '无', status: '失败', time: '2026-12-09 08:41:52' },
+  { user: 'ext_partner', ip: '192.168.140.88', client: 'Linux · curl/8.5.0', mfa: '无', status: '失败', time: '2026-12-09 08:41:52' },
 ];
 
 export const BaseDashboard: React.FC<BaseDashboardProps> = ({

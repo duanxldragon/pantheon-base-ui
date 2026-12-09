@@ -20,9 +20,9 @@ interface PostRecord {
 }
 
 const INITIAL_POSTS: PostRecord[] = [
-  { id: 'p-1', code: 'POST_SRE_LEAD', name: 'SRE 值班指挥长', deptName: '平台架构与 SRE 部', sort: 1, holders: 4, status: 'enabled' },
-  { id: 'p-2', code: 'POST_RELEASE_ENG', name: '业务域发布工程师', deptName: '订单核心交付组', sort: 2, holders: 18, status: 'enabled' },
-  { id: 'p-3', code: 'POST_DBA_ARCH', name: '数据与中间件 SRE', deptName: '支付结算运维组', sort: 3, holders: 6, status: 'enabled' },
+  { id: 'p-1', code: 'POST_TECH_ARCH', name: '首席平台架构师', deptName: '平台技术与架构中心', sort: 1, holders: 4, status: 'enabled' },
+  { id: 'p-2', code: 'POST_PROD_LEAD', name: '产品运营负责人', deptName: '产品与数字化运营部', sort: 2, holders: 18, status: 'enabled' },
+  { id: 'p-3', code: 'POST_DELIVERY_EXP', name: '企业交付专家', deptName: '企业客户交付部', sort: 3, holders: 6, status: 'enabled' },
   { id: 'p-4', code: 'POST_SEC_AUDITOR', name: '安全内控审计师', deptName: '内控与安全合规部', sort: 4, holders: 3, status: 'enabled' },
 ];
 
@@ -37,7 +37,7 @@ export const PostListPage: React.FC<PostListPageProps> = ({ onToast }) => {
   const [createOpen, setCreateOpen] = useState(false);
   const [code, setCode] = useState('');
   const [name, setName] = useState('');
-  const [deptName, setDeptName] = useState('平台架构与 SRE 部');
+  const [deptName, setDeptName] = useState('平台技术与架构中心');
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -52,8 +52,8 @@ export const PostListPage: React.FC<PostListPageProps> = ({ onToast }) => {
 
   return (
     <PageContainer
-      title="岗位管理 (/system/post)"
-      description="对齐 pantheon-base 独立 PostModule (/system/post)：管理岗位编码、所属部门、在岗人数、CSV 导入导出与批量删除。"
+      title="岗位管理"
+      description="维护企业岗位字典、所属组织部门与在岗人数，支持批量导入导出。"
       actions={
         <>
           <button
@@ -83,22 +83,6 @@ export const PostListPage: React.FC<PostListPageProps> = ({ onToast }) => {
         </>
       }
     >
-      <GovernanceSummaryBar
-        metrics={[
-          { label: '岗位总数', value: posts.length },
-          {
-            label: '启用岗位',
-            value: posts.filter((p) => p.status === 'enabled').length,
-            tone: 'ok',
-          },
-          {
-            label: '绑定在岗成员',
-            value: posts.reduce((a, p) => a + p.holders, 0),
-          },
-          { label: '空置岗位', value: posts.filter((p) => p.holders === 0).length },
-        ]}
-      />
-
       <section className="panel">
         <SearchToolbar
           value={query}
@@ -255,7 +239,7 @@ export const PostListPage: React.FC<PostListPageProps> = ({ onToast }) => {
               type="text"
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              placeholder="POST_EDGE_OPS"
+              placeholder="POST_PROJ_MGR"
               className="mono"
             />
           </label>
@@ -265,16 +249,16 @@ export const PostListPage: React.FC<PostListPageProps> = ({ onToast }) => {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="边缘节点运维工程师"
+              placeholder="高级项目经理"
             />
           </label>
           <label className="form-field m-0">
             <span>归属部门</span>
             <select value={deptName} onChange={(e) => setDeptName(e.target.value)}>
-              <option value="平台架构与 SRE 部">平台架构与 SRE 部</option>
-              <option value="订单核心交付组">订单核心交付组</option>
-              <option value="支付结算运维组">支付结算运维组</option>
-              <option value="边缘创新实验室">边缘创新实验室</option>
+              <option value="平台技术与架构中心">平台技术与架构中心</option>
+              <option value="产品与数字化运营部">产品与数字化运营部</option>
+              <option value="企业客户交付部">企业客户交付部</option>
+              <option value="数字化创新实验室">数字化创新实验室</option>
             </select>
           </label>
         </div>

@@ -18,7 +18,7 @@ export const baseNavItems: Array<NavItem<BaseView>> = [
     label: '身份与访问 (IAM)',
     view: 'sysUsers',
     section: 'sysIam',
-    sectionHeader: '系统治理 (Pantheon Base)',
+    sectionHeader: '系统治理',
     layer: 'system',
     pagePermission: 'system:user:list',
     children: [
@@ -316,8 +316,8 @@ export const baseInitialNotifications: Array<NotificationItem<BaseView>> = [
   {
     id: 'bn-2',
     category: '待处理',
-    title: '1 名高权限运维成员尚未绑定 MFA',
-    desc: '@payment_sre 待开启 TOTP 动态口令',
+    title: '1 名高权限成员尚未绑定 MFA',
+    desc: '@linfeng 待开启 TOTP 动态口令',
     time: '18 分钟前',
     tone: 'warn',
     unread: true,

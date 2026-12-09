@@ -118,15 +118,15 @@ export const DictPage: React.FC<DictPageProps> = ({ onToast }) => {
 
   return (
     <PageContainer
-      title="数据字典 (/system/dict)"
-      description="对齐 pantheon-base system/dict/DictPage：左字典类型与右枚举项联动维护，支持缓存热刷新与 CSV 批量导入导出。"
+      title="数据字典"
+      description="维护系统通用枚举类型与字典键值，支持缓存热刷新与 CSV 批量导入导出。"
       actions={
         <>
           <button
             type="button"
             className="btn"
             onClick={() =>
-              onToast('字典缓存已刷新', 'sys:dict:* 服务端与前端枚举缓存已同步')
+              onToast('字典缓存已刷新', '服务端与前端枚举缓存已同步')
             }
           >
             <RefreshCw size={13} />
@@ -161,19 +161,11 @@ export const DictPage: React.FC<DictPageProps> = ({ onToast }) => {
         </>
       }
     >
-      <GovernanceSummaryBar
-        metrics={[
-          { label: '字典类型数', value: `${types.length} 类` },
-          { label: '字典枚举总数', value: `${items.length} 项` },
-          { label: '当前选中字典', value: activeType, tone: 'ok' },
-        ]}
-      />
-
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
         <div className="card p-3 space-y-2.5 lg:col-span-4">
           <div className="flex items-center justify-between">
             <span className="text-[13px] font-semibold text-[var(--ink)]">
-              字典类型 (DictTypeTab)
+              字典类型 ({types.length})
             </span>
             <button
               type="button"
@@ -222,7 +214,7 @@ export const DictPage: React.FC<DictPageProps> = ({ onToast }) => {
           <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-2.5">
             <div className="flex items-center gap-2">
               <span className="text-[13px] font-semibold text-[var(--ink)]">
-                字典枚举项 (DictItemTab)
+                字典枚举项
               </span>
               <span className="mono badge badge-info">{activeType}</span>
             </div>

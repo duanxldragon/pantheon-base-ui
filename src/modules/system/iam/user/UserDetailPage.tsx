@@ -24,8 +24,8 @@ export const UserDetailPage: React.FC<UserDetailPageProps> = ({
 
   return (
     <PageContainer
-      title={`用户详情 · ${detail.nickname} (/system/user/${detail.id})`}
-      description="对齐 pantheon-base system/user/UserDetail 二级路由页：聚合用户身份、组织岗位、角色权限与活跃登录记录。"
+      title={`用户详情 · ${detail.nickname}`}
+      description="查看系统用户的组织岗位归属、绑定角色权限及最近认证审计记录。"
       actions={
         <>
           <button type="button" className="btn" onClick={onBack}>

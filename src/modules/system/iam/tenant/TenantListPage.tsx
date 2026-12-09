@@ -75,8 +75,8 @@ export const TenantListPage: React.FC<TenantListPageProps> = ({
 
   return (
     <PageContainer
-      title="租户列表与配额 (/system/tenant)"
-      description="对齐 pantheon-base TenantList + QuotaRatio：管理租户创建、启停状态、配额水位及顶栏租户视角一键代入。"
+      title="租户列表与配额"
+      description="管理企业租户创建、冻结/启用状态、成员配额水位及顶栏租户视角一键切换。"
       actions={
         <button
           type="button"
@@ -88,26 +88,6 @@ export const TenantListPage: React.FC<TenantListPageProps> = ({
         </button>
       }
     >
-      <GovernanceSummaryBar
-        metrics={[
-          { label: '租户总数', value: tenants.length },
-          {
-            label: '正常启用',
-            value: tenants.filter((t) => t.status === 'active').length,
-            tone: 'ok',
-          },
-          {
-            label: '配额预警',
-            value: tenants.filter((t) => t.membersUsed / t.membersLimit >= 0.85).length,
-            tone: 'warn',
-          },
-          {
-            label: '当前视角',
-            value: currentViewpoint === 'platform' ? '平台全局 ALL' : currentViewpoint,
-          },
-        ]}
-      />
-
       <section className="panel">
         <SearchToolbar
           value={query}

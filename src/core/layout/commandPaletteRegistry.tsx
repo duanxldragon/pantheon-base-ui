@@ -1,7 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import {
-  AlertTriangle,
-  Check,
   ChevronRight,
   Code2,
   Key,
@@ -34,7 +32,6 @@ export function CommandAndOverlayHost<V extends string = BaseView>({
   contract,
   onClose,
   onOpen,
-  onConfirm,
   onNavigate,
   onNotifyToast,
   onLockScreen,
@@ -47,7 +44,6 @@ export function CommandAndOverlayHost<V extends string = BaseView>({
   contract: ShellRouterContract<V>;
   onClose: () => void;
   onOpen: (v: Overlay) => void;
-  onConfirm?: () => void;
   onNavigate: (v: V) => void;
   onNotifyToast: (title: string, desc: string) => void;
   onLockScreen: () => void;
@@ -59,7 +55,6 @@ export function CommandAndOverlayHost<V extends string = BaseView>({
   const [notifTab, setNotifTab] = useState<'全部' | '待处理' | '变更' | '安全' | '系统'>('全部');
   const [searchQuery, setSearchQuery] = useState('');
   const [highlighted, setHighlighted] = useState(0);
-  const [acknowledged, setAcknowledged] = useState(false);
 
   const navByBaseKey = (key: BaseView) => {
     onNavigate(key as unknown as V);
@@ -414,64 +409,5 @@ export function CommandAndOverlayHost<V extends string = BaseView>({
     );
   }
 
-  return (
-    <div className="overlay-scrim" onMouseDown={onClose}>
-      <section
-        className="confirm-dialog"
-        role="alertdialog"
-        aria-label="确认创建生产部署任务"
-        onMouseDown={(e) => e.stopPropagation()}
-      >
-        <header className="flex items-start gap-3">
-          <div className="w-9 h-9 rounded-full bg-[#fffaeb] border border-[#fedf89] text-[#b54708] grid place-items-center shrink-0">
-            <AlertTriangle size={18} />
-          </div>
-          <div className="flex-1">
-            <h2>确认创建变更任务</h2>
-          </div>
-          <button type="button" className="btn btn-sm" onClick={onClose} aria-label="关闭">
-            <X size={15} />
-          </button>
-        </header>
-
-        <div className="confirm-summary">
-          <div className="confirm-summary-row">
-            <span>变更对象</span>
-            <strong>payment-service v2.7.1</strong>
-          </div>
-          <div className="confirm-summary-row">
-            <span>目标范围</span>
-            <strong>订单中心 / prod · 3 台主机</strong>
-          </div>
-        </div>
-
-        <label className="flex items-start gap-2 text-[12.5px] text-[var(--text-secondary)] my-3 cursor-pointer select-none">
-          <input
-            type="checkbox"
-            checked={acknowledged}
-            onChange={(e) => setAcknowledged(e.target.checked)}
-            className="mt-0.5 w-4 h-4 accent-[var(--primary)]"
-          />
-          <span>我已核对目标范围与活跃告警影响</span>
-        </label>
-
-        <footer className="flex justify-end gap-2">
-          <button type="button" className="btn" onClick={onClose}>
-            取消
-          </button>
-          <button
-            type="button"
-            className="btn btn-primary"
-            disabled={!acknowledged}
-            onClick={() => {
-              setAcknowledged(false);
-              onConfirm?.();
-            }}
-          >
-            确认进入预览
-          </button>
-        </footer>
-      </section>
-    </div>
-  );
+  return null;
 }

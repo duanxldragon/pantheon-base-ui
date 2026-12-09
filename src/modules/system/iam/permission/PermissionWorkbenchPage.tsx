@@ -65,8 +65,8 @@ export const PermissionWorkbenchPage: React.FC<PermissionWorkbenchPageProps> = (
 
   return (
     <PageContainer
-      title="权限工作台 (/system/permission)"
-      description="对齐 pantheon-base PermissionWorkbenchTab + PermissionDataScopeTab：统一管理权限码修复、CSV 导入导出与行级 DataScope 规则。"
+      title="权限工作台"
+      description="管理三段式接口/按钮权限码目录、孤儿权限巡检以及行级数据域（DataScope）隔离规则。"
       actions={
         <>
           <button
@@ -106,19 +106,6 @@ export const PermissionWorkbenchPage: React.FC<PermissionWorkbenchPageProps> = (
         </>
       }
     >
-      <GovernanceSummaryBar
-        metrics={[
-          { label: '注册权限码', value: INITIAL_PERMS.length },
-          {
-            label: '高危受控动作',
-            value: INITIAL_PERMS.filter((p) => p.riskLevel === 'high').length,
-            tone: 'warn',
-          },
-          { label: 'DataScope 策略', value: policies.length },
-          { label: '未绑定孤儿项', value: 0, tone: 'ok' },
-        ]}
-      />
-
       <section className="panel">
         <div className="tab-bar px-4 pt-2">
           <button
@@ -128,7 +115,7 @@ export const PermissionWorkbenchPage: React.FC<PermissionWorkbenchPageProps> = (
           >
             <span className="inline-flex items-center gap-1.5">
               <Key size={13} />
-              权限码治理目录 (PermissionWorkbenchTab)
+              权限码目录 ({INITIAL_PERMS.length})
             </span>
           </button>
           <button
@@ -138,7 +125,7 @@ export const PermissionWorkbenchPage: React.FC<PermissionWorkbenchPageProps> = (
           >
             <span className="inline-flex items-center gap-1.5">
               <Shield size={13} />
-              行级数据权限策略 (PermissionDataScopeTab)
+              行级数据权限策略 ({policies.length})
             </span>
           </button>
         </div>

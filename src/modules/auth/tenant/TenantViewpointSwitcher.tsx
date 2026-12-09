@@ -15,10 +15,10 @@ export const PLATFORM_VIEWPOINT: TenantOption = {
 
 export const TENANT_OPTIONS: TenantOption[] = [
   PLATFORM_VIEWPOINT,
-  { id: 'tenant-order', name: '订单中心租户', code: 'ORD' },
-  { id: 'tenant-payment', name: '支付清结算租户', code: 'PAY' },
-  { id: 'tenant-member', name: '会员增长租户', code: 'MBR' },
-  { id: 'tenant-edge', name: '边缘沙箱租户', code: 'EDG' },
+  { id: 'tenant-order', name: '华东企业旗舰租户', code: 'EAST' },
+  { id: 'tenant-payment', name: '华南数字商业租户', code: 'SOUTH' },
+  { id: 'tenant-member', name: '创新业务专业租户', code: 'PRO' },
+  { id: 'tenant-edge', name: '生态伙伴沙箱租户', code: 'SBX' },
 ];
 
 export const TenantViewpointSwitcher: React.FC<{

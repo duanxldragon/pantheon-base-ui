@@ -42,9 +42,9 @@ export interface SysUserRecord {
 
 export const DEPT_TREE = [
   { id: 'all', name: '全部组织部门' },
-  { id: 'sre', name: '平台架构与 SRE 部' },
-  { id: 'order', name: '订单核心交付组' },
-  { id: 'pay', name: '支付结算运维组' },
+  { id: 'tech', name: '平台技术与架构中心' },
+  { id: 'product', name: '产品与数字化运营部' },
+  { id: 'delivery', name: '企业客户交付部' },
   { id: 'audit', name: '内控与安全合规部' },
 ];
 
@@ -53,11 +53,11 @@ export const INITIAL_SYS_USERS: SysUserRecord[] = [
     id: 1,
     username: 'admin',
     nickname: 'Administrator',
-    deptId: 'sre',
-    deptName: '平台架构与 SRE 部',
-    posts: ['SRE 值班指挥长'],
+    deptId: 'tech',
+    deptName: '平台技术与架构中心',
+    posts: ['首席平台架构师'],
     roles: ['平台超级管理员'],
-    email: 'ops-admin@pantheon.internal',
+    email: 'admin@pantheon.internal',
     phone: '13800138000',
     mfaEnabled: true,
     status: 'enabled',
@@ -66,13 +66,13 @@ export const INITIAL_SYS_USERS: SysUserRecord[] = [
   },
   {
     id: 102,
-    username: 'order_ops',
-    nickname: '王晨',
-    deptId: 'order',
-    deptName: '订单核心交付组',
-    posts: ['业务域发布工程师'],
-    roles: ['业务域发布工程师'],
-    email: 'wangchen@pantheon.internal',
+    username: 'chenming',
+    nickname: '陈明',
+    deptId: 'product',
+    deptName: '产品与数字化运营部',
+    posts: ['产品运营负责人'],
+    roles: ['部门业务主管'],
+    email: 'chenming@pantheon.internal',
     phone: '13900196201',
     mfaEnabled: true,
     status: 'enabled',
@@ -81,12 +81,12 @@ export const INITIAL_SYS_USERS: SysUserRecord[] = [
   },
   {
     id: 108,
-    username: 'k8s_oncall',
+    username: 'chentuo',
     nickname: '陈拓',
-    deptId: 'sre',
-    deptName: '平台架构与 SRE 部',
-    posts: ['SRE 值班指挥长'],
-    roles: ['容器平台 SRE'],
+    deptId: 'tech',
+    deptName: '平台技术与架构中心',
+    posts: ['首席平台架构师'],
+    roles: ['租户运营管理员'],
     email: 'chentuo@pantheon.internal',
     phone: '13600167845',
     mfaEnabled: true,
@@ -96,12 +96,12 @@ export const INITIAL_SYS_USERS: SysUserRecord[] = [
   },
   {
     id: 115,
-    username: 'payment_sre',
+    username: 'linfeng',
     nickname: '林峰',
-    deptId: 'pay',
-    deptName: '支付结算运维组',
-    posts: ['数据与中间件 SRE'],
-    roles: ['业务域发布工程师', '容器平台 SRE'],
+    deptId: 'delivery',
+    deptName: '企业客户交付部',
+    posts: ['企业交付专家'],
+    roles: ['部门业务主管', '租户运营管理员'],
     email: 'linfeng@pantheon.internal',
     phone: '13500154410',
     mfaEnabled: false,
@@ -116,7 +116,7 @@ export const INITIAL_SYS_USERS: SysUserRecord[] = [
     deptId: 'audit',
     deptName: '内控与安全合规部',
     posts: ['安全内控审计师'],
-    roles: ['只读合规审计角色'],
+    roles: ['只读合规审计员'],
     email: 'auditor@pantheon.internal',
     phone: '13700173309',
     mfaEnabled: true,
@@ -144,8 +144,8 @@ export const UserListPage: React.FC<UserListPageProps> = ({
   const [createOpen, setCreateOpen] = useState(false);
   const [newUsername, setNewUsername] = useState('');
   const [newNickname, setNewNickname] = useState('');
-  const [newDept, setNewDept] = useState('order');
-  const [newRole, setNewRole] = useState('业务域发布工程师');
+  const [newDept, setNewDept] = useState('product');
+  const [newRole, setNewRole] = useState('部门业务主管');
   const [newPassword, setNewPassword] = useState('');
 
   const [resetTarget, setResetTarget] = useState<SysUserRecord | null>(null);
@@ -196,8 +196,8 @@ export const UserListPage: React.FC<UserListPageProps> = ({
 
   return (
     <PageContainer
-      title="用户管理 (/system/user)"
-      description="对齐 pantheon-base UserList：组织树过滤、CSV 导入导出、批量启停删除、二次核身重置密码及二级用户详情页钻取。"
+      title="用户管理"
+      description="按组织部门检索与维护系统账号，支持批量启停、CSV 导入导出及二次核身重置密码。"
       actions={
         <>
           <button
@@ -227,21 +227,6 @@ export const UserListPage: React.FC<UserListPageProps> = ({
         </>
       }
     >
-      <GovernanceSummaryBar
-        metrics={[
-          { label: '注册用户总数', value: users.length },
-          {
-            label: 'MFA 覆盖率',
-            value: `${Math.round(
-              (users.filter((u) => u.mfaEnabled).length / users.length) * 100,
-            )}%`,
-            tone: users.some((u) => !u.mfaEnabled) ? 'warn' : 'ok',
-          },
-          { label: '关联部门', value: 4 },
-          { label: '密码基线', value: `${publicSettings.passwordMinLength} 位` },
-        ]}
-      />
-
       <div className="grid grid-cols-1 lg:grid-cols-[224px_minmax(0,1fr)] gap-3.5 items-start">
         <aside className="panel p-2.5">
           <div className="flex items-center gap-2 px-2 py-1.5 mb-1 border-b border-[var(--border-subtle)]">
@@ -480,9 +465,9 @@ export const UserListPage: React.FC<UserListPageProps> = ({
           <label className="form-field m-0">
             <span>角色</span>
             <select value={newRole} onChange={(e) => setNewRole(e.target.value)}>
-              <option value="业务域发布工程师">业务域发布工程师</option>
-              <option value="容器平台 SRE">容器平台 SRE</option>
-              <option value="只读合规审计角色">只读合规审计角色</option>
+              <option value="部门业务主管">部门业务主管</option>
+              <option value="租户运营管理员">租户运营管理员</option>
+              <option value="只读合规审计员">只读合规审计员</option>
             </select>
           </label>
           <label className="form-field sm:col-span-2 m-0">

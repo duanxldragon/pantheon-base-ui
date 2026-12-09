@@ -62,25 +62,34 @@ const INITIAL_ROLES: SysRoleItem[] = [
     code: 'admin',
     name: '平台超级管理员',
     dataScope: '全部数据 (ALL)',
-    members: ['admin (Administrator)', 'k8s_oncall (陈拓)'],
+    members: ['admin (Administrator)', 'chentuo (陈拓)'],
     permCount: 12,
     personaLink: 'admin',
     checkedPerms: PERMISSION_GROUPS.flatMap((g) => g.perms.map((p) => p.code)),
   },
   {
     id: 'r-2',
-    code: 'ops_engineer',
-    name: '业务域工程师',
-    dataScope: '授权业务域 (BIZSCOPE)',
-    members: ['order_ops (王晨)', 'payment_sre (林峰)'],
-    permCount: 9,
+    code: 'dept_manager',
+    name: '部门业务主管',
+    dataScope: '本部门及下级 (DEPT_TREE)',
+    members: ['chenming (陈明)', 'linfeng (林峰)'],
+    permCount: 8,
     personaLink: 'ops_engineer',
     checkedPerms: ['system:operation-log:list'],
   },
   {
+    id: 'r-3',
+    code: 'tenant_admin',
+    name: '租户运营管理员',
+    dataScope: '当前租户隔离 (TENANT)',
+    members: ['chenyao (陈瑶)'],
+    permCount: 9,
+    checkedPerms: ['system:user:list', 'system:dept:list', 'system:operation-log:list'],
+  },
+  {
     id: 'r-4',
     code: 'readonly_auditor',
-    name: '只读合规审计角色',
+    name: '只读合规审计员',
     dataScope: '全局只读审计 (READONLY)',
     members: ['sec_auditor (赵敏)'],
     permCount: 4,
@@ -109,8 +118,8 @@ export const RoleListPage: React.FC<RoleListPageProps> = ({ onToast }) => {
 
   return (
     <PageContainer
-      title="角色管理 (/system/role)"
-      description="对齐 pantheon-base RoleList + RoleMemberDrawer：管理角色授权矩阵、角色成员绑定、CSV 导入导出与角色视角仿真。"
+      title="角色管理"
+      description="配置 RBAC 角色授权菜单树、行级数据域范围及角色成员绑定关系。"
       actions={
         <>
           <button
@@ -140,15 +149,6 @@ export const RoleListPage: React.FC<RoleListPageProps> = ({ onToast }) => {
         </>
       }
     >
-      <GovernanceSummaryBar
-        metrics={[
-          { label: '角色总数', value: roles.length },
-          { label: '受管权限码', value: 64 },
-          { label: '当前视角', value: userInfo.nickname, tone: 'ok' },
-          { label: '生效机制', value: 'permVer 即时校验' },
-        ]}
-      />
-
       <section className="panel">
         <AppTable>
           <thead>

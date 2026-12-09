@@ -67,8 +67,8 @@ export const LoginLogListPage: React.FC<LoginLogListPageProps> = ({ onToast }) =
 
   return (
     <PageContainer
-      title="登录审计日志 (/system/login-log)"
-      description="对齐 pantheon-base LoginLogList：支持按结果筛选、导出全量/所选 CSV、批量删除与保留期归档清理。"
+      title="登录日志"
+      description="记录全平台账号认证流水，支持按状态过滤、批量导出与超期归档清理。"
       actions={
         <button
           type="button"
@@ -80,15 +80,6 @@ export const LoginLogListPage: React.FC<LoginLogListPageProps> = ({ onToast }) =
         </button>
       }
     >
-      <GovernanceSummaryBar
-        metrics={[
-          { label: '近 24h 登录总数', value: logs.length },
-          { label: '认证成功', value: logs.length - failCount, tone: 'ok' },
-          { label: '认证失败 / 限流', value: failCount, tone: failCount > 0 ? 'warn' : 'ok' },
-          { label: '保留周期', value: `${publicSettings.auditRetentionDays} 天` },
-        ]}
-      />
-
       <section className="panel">
         <SearchToolbar
           value={query}

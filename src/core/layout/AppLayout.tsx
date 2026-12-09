@@ -77,6 +77,9 @@ export interface AppLayoutProps<V extends string = BaseView> {
   view: V;
   onView: (v: V) => void;
   routerContract?: ShellRouterContract<V>;
+  searchContract?: ShellRouterContract<V>;
+  headerWorkspaceSwitcher?: React.ReactNode;
+  customOverlayNode?: React.ReactNode;
   overlay: Overlay;
   onOverlay: (v: Overlay) => void;
   mobileOpen: boolean;
@@ -85,7 +88,6 @@ export interface AppLayoutProps<V extends string = BaseView> {
   notifications: Array<NotificationItem<V>>;
   onMarkAllRead: () => void;
   onMarkRead: (id: string) => void;
-  onConfirmDeploy?: () => void;
   toast: { title: string; desc: string } | null;
   onDismissToast: () => void;
   onNotifyToast: (title: string, desc: string) => void;
@@ -108,6 +110,9 @@ export function AppLayout<V extends string = BaseView>({
   view,
   onView,
   routerContract,
+  searchContract,
+  headerWorkspaceSwitcher,
+  customOverlayNode,
   overlay,
   onOverlay,
   mobileOpen,
@@ -116,7 +121,6 @@ export function AppLayout<V extends string = BaseView>({
   notifications,
   onMarkAllRead,
   onMarkRead,
-  onConfirmDeploy,
   toast,
   onDismissToast,
   onNotifyToast,
@@ -132,17 +136,18 @@ export function AppLayout<V extends string = BaseView>({
 }: AppLayoutProps<V>) {
   const contract = (routerContract ??
     (baseShellRouterContract as unknown as ShellRouterContract<V>));
+  const fullContract = searchContract ?? contract;
   const homeView = contract.homeView;
 
   const buildTab = useCallback(
     (targetView: V): OpenedPageTab<V> => ({
       view: targetView,
-      path: contract.viewPaths[targetView] || `/${targetView}`,
-      title: contract.viewTitles[targetView] || targetView,
+      path: fullContract.viewPaths[targetView] || contract.viewPaths[targetView] || `/${targetView}`,
+      title: fullContract.viewTitles[targetView] || contract.viewTitles[targetView] || targetView,
       closable: targetView !== homeView,
       pinned: targetView === homeView,
     }),
-    [contract.viewPaths, contract.viewTitles, homeView],
+    [contract.viewPaths, contract.viewTitles, fullContract.viewPaths, fullContract.viewTitles, homeView],
   );
 
   const unreadCount = notifications.filter((n) => n.unread).length;
@@ -461,7 +466,8 @@ export function AppLayout<V extends string = BaseView>({
                 </button>
               </>
             )}
-            <LayoutBreadcrumb view={view} onView={onView} contract={contract} />
+            {headerWorkspaceSwitcher}
+            <LayoutBreadcrumb view={view} onView={onView} contract={fullContract} />
           </div>
 
           {activeTopSwitch && (
@@ -481,7 +487,7 @@ export function AppLayout<V extends string = BaseView>({
             </div>
           )}
 
-          {/* 右侧功能栏 (遵循蓝鲸 52px 顶栏克制规范) */}
+          {/* 右侧功能栏 (遵循蓝鲸 52px 顶栏克制规范：区分后台管理与业务工作台) */}
           <div className="top-actions">
             <button
               type="button"
@@ -492,89 +498,45 @@ export function AppLayout<V extends string = BaseView>({
               }}
             >
               <Search size={14} />
-              <span className="global-search-label">搜索菜单、资产…</span>
+              <span className="global-search-label">
+                {contract.searchPlaceholder || '搜索菜单、页面…'}
+              </span>
               <kbd className="kbd-chip">⌘K</kbd>
             </button>
 
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => {
-                closeAllPopovers();
-                onOverlay('quick');
-              }}
-            >
-              <Plus size={14} />
-              <span className="hidden xl:inline">快捷操作</span>
-            </button>
-
-            <div className="relative" ref={personaRef}>
+            {contract.showQuickActionButton && (
               <button
                 type="button"
-                className={`btn px-2.5 gap-1.5 ${
-                  userInfo.persona === 'readonly_auditor'
-                    ? 'border-amber-300 bg-amber-50 text-amber-800'
-                    : ''
-                }`}
+                className="btn btn-primary"
+                aria-label={contract.quickActionLabel || '快捷操作'}
                 onClick={() => {
-                  const next = !personaOpen;
                   closeAllPopovers();
-                  setPersonaOpen(next);
+                  onOverlay('quick');
                 }}
-                aria-expanded={personaOpen}
-                title="切换角色视角"
               >
-                <UserCog size={14} />
-                <span className="hidden 2xl:inline text-[12px]">
-                  {personaShortLabels[userInfo.persona]}
+                <Plus size={14} />
+                <span className="hidden xl:inline">
+                  {contract.quickActionLabel || '快捷操作'}
                 </span>
-                <ChevronDown size={12} className="opacity-70" />
               </button>
+            )}
 
-              {personaOpen && (
-                <div
-                  className="shell-popover-menu right-0 mt-1.5 w-48 p-1 z-40"
-                  role="menu"
-                  aria-label="角色视角"
-                >
-                  <div className="px-2.5 py-1.5 text-[11.5px] font-semibold text-[var(--text-muted)]">
-                    角色视角
-                  </div>
-                  {(Object.keys(PERSONA_PROFILES) as OperatorPersonaKey[]).map((key) => {
-                    const active = userInfo.persona === key;
-                    return (
-                      <button
-                        type="button"
-                        key={key}
-                        className={`shell-menu-item justify-between text-[12.5px] ${
-                          active ? 'active' : ''
-                        }`}
-                        onClick={() => {
-                          setPersona(key);
-                          setPersonaOpen(false);
-                          onNotifyToast('已切换角色', personaShortLabels[key]);
-                        }}
-                      >
-                        <span className="truncate">{personaShortLabels[key]}</span>
-                        {active && <Check size={13} className="text-[var(--primary)]" />}
-                      </button>
-                    );
-                  })}
-                  <div className="my-1 border-t border-[var(--border-subtle)]" />
-                  <button
-                    type="button"
-                    className="shell-menu-item text-[12.5px]"
-                    onClick={() => {
-                      setPersonaOpen(false);
-                      onLogout();
-                    }}
-                  >
-                    <LogOut size={13} className="text-[var(--text-muted)]" />
-                    <span>预览登录页</span>
-                  </button>
-                </div>
-              )}
-            </div>
+            {userInfo.persona !== 'admin' && (
+              <button
+                type="button"
+                className="btn btn-sm border-amber-300 bg-amber-50 text-amber-800 gap-1.5"
+                title="点击切回超级管理员全量权限"
+                onClick={() => {
+                  setPersona('admin');
+                  onNotifyToast('已恢复超级管理员视角', '全量读写权限已开启');
+                }}
+              >
+                <UserCog size={13} />
+                <span className="text-[12px]">
+                  受限预览：{personaShortLabels[userInfo.persona]} ×
+                </span>
+              </button>
+            )}
 
             {publicSettings.tenantMode === 'multi' && (
               <TenantViewpointSwitcher
@@ -920,6 +882,29 @@ export function AppLayout<V extends string = BaseView>({
                       })}
                     </div>
                   </div>
+
+                  <div className="pt-2 border-t border-[var(--border-subtle)]">
+                    <span className="pref-row-label">权限视角仿真 (RBAC 预览)</span>
+                    <div className="grid grid-cols-3 gap-1">
+                      {(Object.keys(PERSONA_PROFILES) as OperatorPersonaKey[]).map(
+                        (key) => (
+                          <button
+                            type="button"
+                            key={key}
+                            className={`pref-compact-btn ${
+                              userInfo.persona === key ? 'active' : ''
+                            }`}
+                            onClick={() => {
+                              setPersona(key);
+                              onNotifyToast('已切换权限视角', personaShortLabels[key]);
+                            }}
+                          >
+                            <span className="truncate">{personaShortLabels[key]}</span>
+                          </button>
+                        ),
+                      )}
+                    </div>
+                  </div>
                 </div>
               )}
             </div>
@@ -1069,7 +1054,7 @@ export function AppLayout<V extends string = BaseView>({
           enabled={publicSettings.enableTabBar}
           tabs={openedTabs}
           activeView={view}
-          contract={contract}
+          contract={fullContract}
           onSelect={onView}
           onClose={handleCloseTab}
           onReorder={handleReorderTabs}
@@ -1099,16 +1084,15 @@ export function AppLayout<V extends string = BaseView>({
 
         <footer className="shell-footer">
           <span>{publicSettings.footerText}</span>
-          <span className="mono text-[11px]">{contract.viewPaths[view]}</span>
+          <span className="mono text-[11px]">{fullContract.viewPaths[view]}</span>
         </footer>
       </div>
 
       <CommandAndOverlayHost
         overlay={overlay}
-        contract={contract}
+        contract={fullContract}
         onClose={() => onOverlay(null)}
         onOpen={onOverlay}
-        onConfirm={onConfirmDeploy}
         onNavigate={onView}
         onNotifyToast={onNotifyToast}
         onLockScreen={onLockScreen}
@@ -1117,6 +1101,7 @@ export function AppLayout<V extends string = BaseView>({
         onMarkAllRead={onMarkAllRead}
         onMarkRead={onMarkRead}
       />
+      {customOverlayNode}
 
       {locked && (
         <div className="overlay-scrim" style={{ placeItems: 'center' }}>

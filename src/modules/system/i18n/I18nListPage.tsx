@@ -170,8 +170,8 @@ export const I18nListPage: React.FC<I18nListPageProps> = ({ onToast }) => {
 
   return (
     <PageContainer
-      title="国际化词条 (/system/i18n)"
-      description="对齐 pantheon-base system/i18n/I18nList：管理 zh-CN / en-US / ja-JP / ko-KR / fr-FR 五语种静态与运行时覆写词条。"
+      title="国际化词条"
+      description="维护中、英、日、韩、法五语种静态基线与运行时动态覆写词条。"
       actions={
         <>
           <button
@@ -209,22 +209,6 @@ export const I18nListPage: React.FC<I18nListPageProps> = ({ onToast }) => {
         </>
       }
     >
-      <GovernanceSummaryBar
-        metrics={[
-          { label: '受管词条总数', value: `${rows.length} 条` },
-          { label: '支持语种矩阵', value: '5 语种 · 100% 齐套', tone: 'ok' },
-          {
-            label: '动态覆写词条',
-            value: `${rows.filter((r) => r.source === 'override').length} 条`,
-          },
-          {
-            label: '当前壳层语言',
-            value: `${LOCALE_LABELS[currentLocale]} (${currentLocale})`,
-            tone: 'ok',
-          },
-        ]}
-      />
-
       <div className="card p-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <SearchToolbar

@@ -19,13 +19,15 @@ export {
   GovernanceCleanupBar,
   type GovernanceSummaryMetric,
 } from './governance/GovernanceRail';
-export { default as AppTable, AppPagination } from './data-display/AppTable';
+export {
+  default as AppTable,
+  AppPagination,
+  type AppTableColumn,
+  type AppTableProps,
+} from './data-display/AppTable';
 export { default as Sparkline } from './data-display/Sparkline';
 export { default as DateTimeMeta } from './data-display/DateTimeMeta';
 export { default as SensitiveText, maskSensitiveValue, type SensitiveTextType } from './data-display/SensitiveText';
 export { default as PageEmpty } from './feedback/PageEmpty';
 export { default as PageForbidden } from './feedback/PageForbidden';
 export { default as SecondaryVerifyModal } from './feedback/SecondaryVerifyModal';
-export { default as ScaledDagStage } from './operational/ScaledDagStage';
-export { default as ExecutionStepRail, type ExecutionTargetHost } from './operational/ExecutionStepRail';
-export { default as TaskLogViewer, type LogDockTab } from './operational/TaskLogViewer';

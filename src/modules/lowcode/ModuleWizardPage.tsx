@@ -73,10 +73,10 @@ export const ModuleWizardPage: React.FC<ModuleWizardPageProps> = ({
   onToast,
 }) => {
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
-  const [moduleCode, setModuleCode] = useState('maintenance-ticket');
-  const [moduleTitle, setModuleTitle] = useState('维护窗口变更单');
+  const [moduleCode, setModuleCode] = useState('approval-ticket');
+  const [moduleTitle, setModuleTitle] = useState('通用审批工单');
   const [layerDomain, setLayerDomain] = useState<'business' | 'system'>('business');
-  const [tableName, setTableName] = useState('biz_maintenance_tickets');
+  const [tableName, setTableName] = useState('biz_approval_tickets');
   const [tenantScoped, setTenantScoped] = useState(true);
   const [auditEnabled, setAuditEnabled] = useState(true);
 
@@ -176,8 +176,8 @@ CREATE TABLE ${tableName} (
 
   return (
     <PageContainer
-      title="代码生成器向导 (/system/generator)"
-      description="对齐 pantheon-base lowcode/generator/ModuleWizard：4 步完成模型定义、字段校验模板、菜单权限种子预览与 Go + React 双端代码生成。"
+      title="代码生成器向导"
+      description="四步完成数据模型定义、字段校验规则、菜单权限树预览与前后端标准代码生成。"
       actions={
         <>
           <button type="button" className="btn" onClick={onBackToModules}>
@@ -309,7 +309,7 @@ CREATE TABLE ${tableName} (
         <div className="card space-y-0">
           <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-2.5">
             <span className="text-[13px] font-semibold">
-              字段与校验模板 (FieldEditor · {tableName})
+              字段与校验规则 · {tableName}
             </span>
             <button
               type="button"
@@ -474,7 +474,7 @@ CREATE TABLE ${tableName} (
         <div className="card p-4 space-y-3">
           <div className="flex items-center gap-2 text-[13px] font-semibold">
             <FolderTree size={15} className="text-[var(--primary)]" />
-            <span>菜单与 RBAC 权限种子树预览 (MenuPreviewTree)</span>
+            <span>菜单与 RBAC 权限种子树预览</span>
           </div>
 
           <div className="rounded-[2px] border border-[var(--line)] bg-[var(--bg-subtle)] p-3 space-y-2 mono text-[12px]">
@@ -578,7 +578,7 @@ CREATE TABLE ${tableName} (
 
       <AppModal
         open={dsModalOpen}
-        title="外部数据源管理与表逆向导入 (DatasourceManagerModal)"
+        title="外部数据源管理与表结构逆向导入"
         onClose={() => setDsModalOpen(false)}
       >
         <div className="space-y-4">
