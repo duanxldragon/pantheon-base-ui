@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Download, Edit3, Globe, Plus, RefreshCw, Upload } from 'lucide-react';
+import { Download, Edit3, Globe, Plus, RefreshCw, Trash2, Upload } from 'lucide-react';
 import {
   AppModal,
   AppTable,
@@ -302,17 +302,29 @@ export const I18nListPage: React.FC<I18nListPageProps> = ({ onToast }) => {
             {
               key: 'action',
               title: '操作',
-              width: '90px',
-              align: 'right',
+              width: '160px',
               render: (r) => (
-                <button
-                  type="button"
-                  className="inline-flex items-center gap-1 text-[12px] text-[var(--primary)] hover:underline"
-                  onClick={() => openEdit(r)}
-                >
-                  <Edit3 size={12} />
-                  <span>覆写</span>
-                </button>
+                <div className="table-actions">
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => openEdit(r)}
+                  >
+                    <Edit3 size={12} />
+                    <span>编辑</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm text-[var(--danger)]"
+                    onClick={() => {
+                      setRows((prev) => prev.filter((item) => item.key !== r.key));
+                      onToast('已删除国际化词条', r.key);
+                    }}
+                  >
+                    <Trash2 size={12} />
+                    <span>删除</span>
+                  </button>
+                </div>
               ),
             },
           ]}
@@ -374,7 +386,7 @@ export const I18nListPage: React.FC<I18nListPageProps> = ({ onToast }) => {
             </label>
           ))}
 
-          <div className="flex justify-end gap-2 pt-2">
+          <div className="flex justify-start gap-2 pt-2">
             <button
               type="button"
               className="btn"

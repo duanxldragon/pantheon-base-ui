@@ -41,7 +41,7 @@ const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
 
       {open && (
         <div className="shell-popover-menu right-0 mt-1.5 w-64 p-1.5" role="menu">
-          <div className="px-2.5 py-1.5 text-[11.5px] font-semibold text-[#667085]">
+          <div className="px-2.5 py-1.5 text-[12px] font-semibold text-[var(--text-secondary)]">
             外观主题色
           </div>
           {options.map((item) => {
@@ -62,10 +62,10 @@ const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
                   style={{ backgroundColor: item.accent }}
                 />
                 <span className="flex-1 min-w-0 text-left">
-                  <strong className="block text-[12.5px] font-medium text-[#151e2e]">
+                  <strong className="block text-[13px] font-medium text-[#151e2e]">
                     {item.label}
                   </strong>
-                  <small className="block text-[11px] text-[#667085] truncate">
+                  <small className="block text-[11px] text-[var(--text-secondary)] truncate">
                     {item.description}
                   </small>
                 </span>

@@ -82,13 +82,13 @@ export function LayoutOpenedTabs<V extends string = BaseView>({
           <strong className="block text-[12px] text-[var(--text-primary)] truncate">
             {target.title}
           </strong>
-          <small className="block text-[10.5px] text-[var(--text-muted)] mono truncate">
+          <small className="block text-[12px] text-[var(--text-muted)] mono truncate">
             {target.path}
           </small>
         </div>
         <button
           type="button"
-          className="shell-menu-item text-[12.5px]"
+          className="shell-menu-item text-[13px]"
           onClick={() => {
             onContextAction('refresh', target.view);
             closeMenu();
@@ -100,7 +100,7 @@ export function LayoutOpenedTabs<V extends string = BaseView>({
         {target.view !== homeView && (
           <button
             type="button"
-            className="shell-menu-item text-[12.5px]"
+            className="shell-menu-item text-[13px]"
             onClick={() => {
               onContextAction('togglePin', target.view);
               closeMenu();
@@ -117,7 +117,7 @@ export function LayoutOpenedTabs<V extends string = BaseView>({
         <div className="my-1 border-t border-[var(--border-subtle)]" />
         <button
           type="button"
-          className="shell-menu-item text-[12.5px]"
+          className="shell-menu-item text-[13px]"
           disabled={!target.closable || target.pinned}
           onClick={() => {
             onContextAction('close', target.view);
@@ -129,7 +129,7 @@ export function LayoutOpenedTabs<V extends string = BaseView>({
         </button>
         <button
           type="button"
-          className="shell-menu-item text-[12.5px]"
+          className="shell-menu-item text-[13px]"
           disabled={!hasClosableOthers}
           onClick={() => {
             onContextAction('closeOthers', target.view);
@@ -141,7 +141,7 @@ export function LayoutOpenedTabs<V extends string = BaseView>({
         </button>
         <button
           type="button"
-          className="shell-menu-item text-[12.5px]"
+          className="shell-menu-item text-[13px]"
           disabled={!hasClosableRight}
           onClick={() => {
             onContextAction('closeRight', target.view);
@@ -153,7 +153,7 @@ export function LayoutOpenedTabs<V extends string = BaseView>({
         </button>
         <button
           type="button"
-          className="shell-menu-item danger text-[12.5px]"
+          className="shell-menu-item danger text-[13px]"
           disabled={!hasAnyClosable}
           onClick={() => {
             onContextAction('closeAll', target.view);

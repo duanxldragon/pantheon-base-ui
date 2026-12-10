@@ -293,7 +293,7 @@ CREATE TABLE ${tableName} (
             </label>
           </div>
 
-          <div className="flex justify-end">
+          <div className="flex justify-start">
             <button
               type="button"
               className="btn btn-primary"
@@ -639,7 +639,7 @@ CREATE TABLE ${tableName} (
               onChange={setDsPassword}
               placeholder="数据库只读账号密码（仅单向加密保存，不回显）"
             />
-            <div className="flex justify-end gap-2">
+            <div className="flex justify-start gap-2">
               <button
                 type="button"
                 className="btn"

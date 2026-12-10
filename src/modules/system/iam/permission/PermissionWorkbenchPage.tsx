@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Download, Key, Plus, Shield, Upload, Wrench } from 'lucide-react';
+import { Download, Edit3, Key, Plus, Shield, Trash2, Upload, Wrench } from 'lucide-react';
 import {
   AppModal,
   AppTable,
@@ -46,22 +46,32 @@ export const PermissionWorkbenchPage: React.FC<PermissionWorkbenchPageProps> = (
 }) => {
   const [tab, setTab] = useState<'catalog' | 'datascope'>('catalog');
   const [query, setQuery] = useState('');
+  const [perms, setPerms] = useState<PermCatalogItem[]>(INITIAL_PERMS);
+  const [permModalOpen, setPermModalOpen] = useState(false);
+  const [editingPermOrigin, setEditingPermOrigin] = useState<string | null>(null);
+  const [permCode, setPermCode] = useState('');
+  const [permDomain, setPermDomain] = useState<'system' | 'auth' | 'lowcode'>('system');
+  const [permModule, setPermModule] = useState('用户管理');
+  const [permAction, setPermAction] = useState('');
+  const [permRisk, setPermRisk] = useState<'high' | 'normal' | 'readonly'>('normal');
+
   const [policies, setPolicies] = useState(INITIAL_POLICIES);
   const [addPolicyOpen, setAddPolicyOpen] = useState(false);
+  const [editingPolicyOrigin, setEditingPolicyOrigin] = useState<string | null>(null);
   const [policyCode, setPolicyCode] = useState('');
   const [policyName, setPolicyName] = useState('');
   const [policySql, setPolicySql] = useState('');
 
   const filteredPerms = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return INITIAL_PERMS;
-    return INITIAL_PERMS.filter(
+    if (!q) return perms;
+    return perms.filter(
       (p) =>
         p.code.toLowerCase().includes(q) ||
         p.module.toLowerCase().includes(q) ||
         p.action.toLowerCase().includes(q),
     );
-  }, [query]);
+  }, [perms, query]);
 
   return (
     <PageContainer
@@ -93,11 +103,34 @@ export const PermissionWorkbenchPage: React.FC<PermissionWorkbenchPageProps> = (
             <Download size={13} />
             <span>导出 CSV</span>
           </button>
-          {tab === 'datascope' && (
+          {tab === 'catalog' ? (
             <button
               type="button"
               className="btn btn-primary"
-              onClick={() => setAddPolicyOpen(true)}
+              onClick={() => {
+                setEditingPermOrigin(null);
+                setPermCode('');
+                setPermDomain('system');
+                setPermModule('用户管理');
+                setPermAction('');
+                setPermRisk('normal');
+                setPermModalOpen(true);
+              }}
+            >
+              <Plus size={13} />
+              <span>新增权限码</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => {
+                setEditingPolicyOrigin(null);
+                setPolicyCode('');
+                setPolicyName('');
+                setPolicySql('');
+                setAddPolicyOpen(true);
+              }}
             >
               <Plus size={13} />
               <span>新增数据域策略</span>
@@ -115,7 +148,7 @@ export const PermissionWorkbenchPage: React.FC<PermissionWorkbenchPageProps> = (
           >
             <span className="inline-flex items-center gap-1.5">
               <Key size={13} />
-              权限码目录 ({INITIAL_PERMS.length})
+              权限码目录 ({perms.length})
             </span>
           </button>
           <button
@@ -146,6 +179,7 @@ export const PermissionWorkbenchPage: React.FC<PermissionWorkbenchPageProps> = (
                   <th>动作</th>
                   <th>等级</th>
                   <th>绑定角色</th>
+                  <th className="whitespace-nowrap">操作</th>
                 </tr>
               </thead>
               <tbody>
@@ -173,6 +207,37 @@ export const PermissionWorkbenchPage: React.FC<PermissionWorkbenchPageProps> = (
                       </span>
                     </td>
                     <td className="tabular">{p.boundRoles} 个</td>
+                    <td className="whitespace-nowrap">
+                      <div className="table-actions">
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-sm"
+                          onClick={() => {
+                            setEditingPermOrigin(p.code);
+                            setPermCode(p.code);
+                            setPermDomain(p.domain);
+                            setPermModule(p.module);
+                            setPermAction(p.action);
+                            setPermRisk(p.riskLevel);
+                            setPermModalOpen(true);
+                          }}
+                        >
+                          <Edit3 size={12} />
+                          <span>编辑</span>
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-sm text-[var(--danger)]"
+                          onClick={() => {
+                            setPerms((prev) => prev.filter((x) => x.code !== p.code));
+                            onToast('已删除权限码', p.code);
+                          }}
+                        >
+                          <Trash2 size={12} />
+                          <span>删除</span>
+                        </button>
+                      </div>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -187,6 +252,7 @@ export const PermissionWorkbenchPage: React.FC<PermissionWorkbenchPageProps> = (
                 <th>SQL 行级过滤表达式</th>
                 <th>作用表范围</th>
                 <th>绑定角色</th>
+                <th className="whitespace-nowrap">操作</th>
               </tr>
             </thead>
             <tbody>
@@ -197,6 +263,37 @@ export const PermissionWorkbenchPage: React.FC<PermissionWorkbenchPageProps> = (
                   <td className="mono text-[var(--primary)]">{ds.sqlRule}</td>
                   <td className="mono text-[12px]">{ds.appliedModules}</td>
                   <td className="mono">{ds.roles}</td>
+                  <td className="whitespace-nowrap">
+                    <div className="table-actions">
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        onClick={() => {
+                          setEditingPolicyOrigin(ds.code);
+                          setPolicyCode(ds.code);
+                          setPolicyName(ds.name);
+                          setPolicySql(ds.sqlRule);
+                          setAddPolicyOpen(true);
+                        }}
+                      >
+                        <Edit3 size={12} />
+                        <span>编辑</span>
+                      </button>
+                      {ds.code !== 'SCOPE_ALL' && (
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-sm text-[var(--danger)]"
+                          onClick={() => {
+                            setPolicies((prev) => prev.filter((x) => x.code !== ds.code));
+                            onToast('已移除数据域策略', ds.code);
+                          }}
+                        >
+                          <Trash2 size={12} />
+                          <span>删除</span>
+                        </button>
+                      )}
+                    </div>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -205,9 +302,108 @@ export const PermissionWorkbenchPage: React.FC<PermissionWorkbenchPageProps> = (
       </section>
 
       <AppModal
+        visible={permModalOpen}
+        size="sm"
+        title={editingPermOrigin ? `编辑权限码 · ${editingPermOrigin}` : '新增权限码'}
+        onCancel={() => setPermModalOpen(false)}
+        footer={
+          <>
+            <button type="button" className="btn" onClick={() => setPermModalOpen(false)}>
+              取消
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => {
+                if (!permCode.trim() || !permAction.trim()) return;
+                const entry: PermCatalogItem = {
+                  code: permCode.trim(),
+                  domain: permDomain,
+                  module: permModule.trim() || '自定义模块',
+                  action: permAction.trim(),
+                  riskLevel: permRisk,
+                  boundRoles: 1,
+                };
+                if (editingPermOrigin) {
+                  setPerms((prev) =>
+                    prev.map((x) => (x.code === editingPermOrigin ? entry : x)),
+                  );
+                  onToast('权限码已更新', entry.code);
+                } else {
+                  setPerms((prev) => [entry, ...prev]);
+                  onToast('已新增权限码', entry.code);
+                }
+                setPermModalOpen(false);
+              }}
+            >
+              保存
+            </button>
+          </>
+        }
+      >
+        <div className="flex flex-col gap-3">
+          <label className="form-field m-0">
+            <span>三段式权限标识符 *</span>
+            <input
+              type="text"
+              className="mono"
+              value={permCode}
+              onChange={(e) => setPermCode(e.target.value)}
+              placeholder="system:user:export"
+            />
+          </label>
+          <div className="grid grid-cols-2 gap-2.5">
+            <label className="form-field m-0">
+              <span>分层域</span>
+              <select
+                value={permDomain}
+                onChange={(e) =>
+                  setPermDomain(e.target.value as 'system' | 'auth' | 'lowcode')
+                }
+              >
+                <option value="system">system</option>
+                <option value="auth">auth</option>
+                <option value="lowcode">lowcode</option>
+              </select>
+            </label>
+            <label className="form-field m-0">
+              <span>风险等级</span>
+              <select
+                value={permRisk}
+                onChange={(e) =>
+                  setPermRisk(e.target.value as 'high' | 'normal' | 'readonly')
+                }
+              >
+                <option value="normal">常规</option>
+                <option value="high">高危</option>
+                <option value="readonly">只读</option>
+              </select>
+            </label>
+          </div>
+          <label className="form-field m-0">
+            <span>所属模块</span>
+            <input
+              type="text"
+              value={permModule}
+              onChange={(e) => setPermModule(e.target.value)}
+            />
+          </label>
+          <label className="form-field m-0">
+            <span>动作描述 *</span>
+            <input
+              type="text"
+              value={permAction}
+              onChange={(e) => setPermAction(e.target.value)}
+              placeholder="导出用户数据清单"
+            />
+          </label>
+        </div>
+      </AppModal>
+
+      <AppModal
         visible={addPolicyOpen}
         size="sm"
-        title="新增 DataScope 行级策略"
+        title={editingPolicyOrigin ? `编辑行级策略 · ${editingPolicyOrigin}` : '新增 DataScope 行级策略'}
         onCancel={() => setAddPolicyOpen(false)}
         footer={
           <>
@@ -219,21 +415,38 @@ export const PermissionWorkbenchPage: React.FC<PermissionWorkbenchPageProps> = (
               className="btn btn-primary"
               onClick={() => {
                 if (!policyCode.trim() || !policyName.trim()) return;
-                setPolicies((prev) => [
-                  ...prev,
-                  {
-                    code: policyCode.trim(),
-                    name: policyName.trim(),
-                    sqlRule: policySql.trim() || 'biz_scope_id IN (:authorized_ids)',
-                    appliedModules: '自定义业务表',
-                    roles: 'ops_engineer',
-                  },
-                ]);
+                if (editingPolicyOrigin) {
+                  setPolicies((prev) =>
+                    prev.map((x) =>
+                      x.code === editingPolicyOrigin
+                        ? {
+                            ...x,
+                            code: policyCode.trim(),
+                            name: policyName.trim(),
+                            sqlRule: policySql.trim() || x.sqlRule,
+                          }
+                        : x,
+                    ),
+                  );
+                  onToast('数据域策略已更新', policyCode.trim());
+                } else {
+                  setPolicies((prev) => [
+                    ...prev,
+                    {
+                      code: policyCode.trim(),
+                      name: policyName.trim(),
+                      sqlRule: policySql.trim() || 'biz_scope_id IN (:authorized_ids)',
+                      appliedModules: '自定义业务表',
+                      roles: 'ops_engineer',
+                    },
+                  ]);
+                  onToast('数据域策略已添加', policyCode.trim());
+                }
                 setPolicyCode('');
                 setPolicyName('');
                 setPolicySql('');
+                setEditingPolicyOrigin(null);
                 setAddPolicyOpen(false);
-                onToast('数据域策略已添加', policyCode.trim());
               }}
             >
               保存

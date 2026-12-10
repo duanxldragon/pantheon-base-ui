@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import {
   Code2,
+  Eye,
   Power,
   Puzzle,
   Trash2,
   Wrench,
 } from 'lucide-react';
 import {
+  AppModal,
   AppTable,
   DateTimeMeta,
   GovernanceSummaryBar,
@@ -97,6 +99,7 @@ export const ModuleManagerPage: React.FC<ModuleManagerPageProps> = ({
   const { canWrite } = usePermission();
   const [kindFilter, setKindFilter] = useState<'all' | DynamicModuleRecord['kind']>('all');
   const [purgeTarget, setPurgeTarget] = useState<DynamicModuleRecord | null>(null);
+  const [detailTarget, setDetailTarget] = useState<DynamicModuleRecord | null>(null);
 
   const filtered =
     kindFilter === 'all'
@@ -258,45 +261,78 @@ export const ModuleManagerPage: React.FC<ModuleManagerPageProps> = ({
             {
               key: 'actions',
               title: '操作',
-              width: '155px',
-              align: 'right',
-              render: (r) => {
-                if (r.kind === 'foundation') {
-                  return (
-                    <span className="text-[11px] text-[var(--muted-2)]">
-                      核心锁定
-                    </span>
-                  );
-                }
-                return (
-                  <div className="inline-flex items-center gap-2.5">
+              width: '210px',
+              render: (r) => (
+                <div className="table-actions">
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => setDetailTarget(r)}
+                  >
+                    <Eye size={12} />
+                    <span>详情</span>
+                  </button>
+                  {r.kind !== 'foundation' && (
                     <button
                       type="button"
                       disabled={!canWrite}
-                      className="inline-flex items-center gap-1 text-[12px] text-[var(--primary)] hover:underline disabled:opacity-40"
+                      className="btn btn-ghost btn-sm"
                       onClick={() => onToggleMount(r.id)}
                     >
                       <Power size={12} />
                       <span>{r.status === 'mounted' ? '卸载' : '挂载'}</span>
                     </button>
-                    {r.kind === 'dynamic_generated' && (
-                      <button
-                        type="button"
-                        disabled={!canWrite}
-                        className="inline-flex items-center gap-1 text-[12px] text-[var(--danger)] hover:underline disabled:opacity-40"
-                        onClick={() => setPurgeTarget(r)}
-                      >
-                        <Trash2 size={12} />
-                        <span>彻底清理</span>
-                      </button>
-                    )}
-                  </div>
-                );
-              },
+                  )}
+                  {r.kind === 'dynamic_generated' && (
+                    <button
+                      type="button"
+                      disabled={!canWrite}
+                      className="btn btn-ghost btn-sm text-[var(--danger)]"
+                      onClick={() => setPurgeTarget(r)}
+                    >
+                      <Trash2 size={12} />
+                      <span>彻底清理</span>
+                    </button>
+                  )}
+                </div>
+              ),
             },
           ]}
         />
       </div>
+
+      <AppModal
+        visible={detailTarget !== null}
+        size="sm"
+        title={detailTarget ? `模块契约详情 · ${detailTarget.name}` : ''}
+        onCancel={() => setDetailTarget(null)}
+        footer={
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => setDetailTarget(null)}
+          >
+            关闭
+          </button>
+        }
+      >
+        {detailTarget && (
+          <dl className="kv-dl">
+            <dt>模块编码</dt>
+            <dd className="mono">{detailTarget.code}</dd>
+            <dt>所属分层</dt>
+            <dd className="mono">{detailTarget.layer}</dd>
+            <dt>数据表集合</dt>
+            <dd className="mono">{detailTarget.tableName}</dd>
+            <dt>路由前缀</dt>
+            <dd className="mono">{detailTarget.routePrefix}</dd>
+            <dt>权限前缀</dt>
+            <dd className="mono">{detailTarget.permPrefix}</dd>
+            <dt>挂载状态</dt>
+            <dd>{detailTarget.status === 'mounted' ? '运行挂载中' : '已卸载'}</dd>
+          </dl>
+        )}
+      </AppModal>
 
       <SecondaryVerifyModal
         visible={Boolean(purgeTarget)}

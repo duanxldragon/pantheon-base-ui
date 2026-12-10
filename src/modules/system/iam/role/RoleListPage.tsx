@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import {
   CheckSquare,
   Download,
+  Edit3,
   Plus,
   Shield,
+  Trash2,
   Upload,
   UserCheck,
   Users,
@@ -116,6 +118,12 @@ export const RoleListPage: React.FC<RoleListPageProps> = ({ onToast }) => {
   const [newRoleName, setNewRoleName] = useState('');
   const [newRoleScope, setNewRoleScope] = useState('本部门及下级 (DEPT_TREE)');
 
+  const [editMetaTarget, setEditMetaTarget] = useState<SysRoleItem | null>(null);
+  const [editMetaName, setEditMetaName] = useState('');
+  const [editMetaCode, setEditMetaCode] = useState('');
+  const [editMetaScope, setEditMetaScope] = useState('本部门及下级 (DEPT_TREE)');
+  const [deleteRoleTarget, setDeleteRoleTarget] = useState<SysRoleItem | null>(null);
+
   return (
     <PageContainer
       title="角色管理"
@@ -157,7 +165,7 @@ export const RoleListPage: React.FC<RoleListPageProps> = ({ onToast }) => {
               <th>数据范围 (DataScope)</th>
               <th>权限集</th>
               <th>成员数</th>
-              <th className="text-right">操作</th>
+              <th className="whitespace-nowrap">操作</th>
             </tr>
           </thead>
           <tbody>
@@ -184,8 +192,21 @@ export const RoleListPage: React.FC<RoleListPageProps> = ({ onToast }) => {
                     <span className="status-chip ok">{role.permCount} 项</span>
                   </td>
                   <td className="tabular font-semibold">{role.members.length} 人</td>
-                  <td className="text-right">
-                    <div className="inline-flex items-center gap-1">
+                  <td className="whitespace-nowrap">
+                    <div className="table-actions">
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        onClick={() => {
+                          setEditMetaTarget(role);
+                          setEditMetaName(role.name);
+                          setEditMetaCode(role.code);
+                          setEditMetaScope(role.dataScope);
+                        }}
+                      >
+                        <Edit3 size={12} />
+                        <span>编辑</span>
+                      </button>
                       <button
                         type="button"
                         className="btn btn-sm"
@@ -219,6 +240,16 @@ export const RoleListPage: React.FC<RoleListPageProps> = ({ onToast }) => {
                         >
                           <UserCheck size={12} />
                           <span>{isCurrentPersona ? '当前视角' : '代入视角'}</span>
+                        </button>
+                      )}
+                      {role.code !== 'admin' && (
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-sm text-[var(--danger)]"
+                          onClick={() => setDeleteRoleTarget(role)}
+                        >
+                          <Trash2 size={12} />
+                          <span>删除</span>
                         </button>
                       )}
                     </div>
@@ -267,7 +298,7 @@ export const RoleListPage: React.FC<RoleListPageProps> = ({ onToast }) => {
           <div className="p-4 flex flex-col gap-3">
             {PERMISSION_GROUPS.map((grp) => (
               <div key={grp.domain} className="panel p-3">
-                <strong className="block text-[12.5px] mb-2">{grp.domain}</strong>
+                <strong className="block text-[13px] mb-2">{grp.domain}</strong>
                 <div className="flex flex-col gap-1.5">
                   {grp.perms.map((p) => (
                     <label
@@ -317,7 +348,7 @@ export const RoleListPage: React.FC<RoleListPageProps> = ({ onToast }) => {
                 value={newMemberInput}
                 onChange={(e) => setNewMemberInput(e.target.value)}
                 placeholder="输入用户名添加成员，如 dba_zhang"
-                className="flex-1 h-8 px-2.5 rounded border border-[var(--border)] text-[12.5px]"
+                className="flex-1 h-8 px-2.5 rounded border border-[var(--border)] text-[13px]"
               />
               <button
                 type="button"
@@ -347,14 +378,14 @@ export const RoleListPage: React.FC<RoleListPageProps> = ({ onToast }) => {
               <thead>
                 <tr>
                   <th>成员标识</th>
-                  <th className="text-right">操作</th>
+                  <th className="whitespace-nowrap">操作</th>
                 </tr>
               </thead>
               <tbody>
                 {memberRole.members.map((m) => (
                   <tr key={m}>
                     <td className="mono">{m}</td>
-                    <td className="text-right">
+                    <td className="whitespace-nowrap">
                       {!m.startsWith('admin') && (
                         <button
                           type="button"
@@ -463,6 +494,108 @@ export const RoleListPage: React.FC<RoleListPageProps> = ({ onToast }) => {
             </select>
           </label>
         </div>
+      </AppModal>
+
+      <AppModal
+        visible={editMetaTarget !== null}
+        size="sm"
+        title={editMetaTarget ? `编辑角色 · ${editMetaTarget.name}` : ''}
+        onCancel={() => setEditMetaTarget(null)}
+        footer={
+          <>
+            <button type="button" className="btn" onClick={() => setEditMetaTarget(null)}>
+              取消
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => {
+                if (!editMetaTarget || !editMetaName.trim() || !editMetaCode.trim()) return;
+                setRoles((prev) =>
+                  prev.map((r) =>
+                    r.id === editMetaTarget.id
+                      ? {
+                          ...r,
+                          name: editMetaName.trim(),
+                          code: editMetaTarget.code === 'admin' ? 'admin' : editMetaCode.trim(),
+                          dataScope: editMetaScope,
+                        }
+                      : r,
+                  ),
+                );
+                onToast('角色信息已更新', editMetaName.trim());
+                setEditMetaTarget(null);
+              }}
+            >
+              保存修改
+            </button>
+          </>
+        }
+      >
+        <div className="flex flex-col gap-3">
+          <label className="form-field m-0">
+            <span>角色编码 *</span>
+            <input
+              type="text"
+              value={editMetaCode}
+              disabled={editMetaTarget?.code === 'admin'}
+              onChange={(e) => setEditMetaCode(e.target.value)}
+              className="mono"
+            />
+          </label>
+          <label className="form-field m-0">
+            <span>角色名称 *</span>
+            <input
+              type="text"
+              value={editMetaName}
+              onChange={(e) => setEditMetaName(e.target.value)}
+            />
+          </label>
+          <label className="form-field m-0">
+            <span>默认数据范围</span>
+            <select
+              value={editMetaScope}
+              disabled={editMetaTarget?.code === 'admin'}
+              onChange={(e) => setEditMetaScope(e.target.value)}
+            >
+              <option value="全部数据 (ALL)">全部数据 (ALL)</option>
+              <option value="当前租户隔离 (TENANT)">当前租户隔离 (TENANT)</option>
+              <option value="本部门及下级 (DEPT_TREE)">本部门及下级 (DEPT_TREE)</option>
+              <option value="仅本人数据 (SELF)">仅本人数据 (SELF)</option>
+              <option value="全局只读审计 (READONLY)">全局只读审计 (READONLY)</option>
+            </select>
+          </label>
+        </div>
+      </AppModal>
+
+      <AppModal
+        visible={deleteRoleTarget !== null}
+        size="sm"
+        title="确认删除角色"
+        onCancel={() => setDeleteRoleTarget(null)}
+        footer={
+          <>
+            <button type="button" className="btn" onClick={() => setDeleteRoleTarget(null)}>
+              取消
+            </button>
+            <button
+              type="button"
+              className="btn btn-danger"
+              onClick={() => {
+                if (!deleteRoleTarget) return;
+                setRoles((prev) => prev.filter((r) => r.id !== deleteRoleTarget.id));
+                onToast('已删除角色', `${deleteRoleTarget.name} (${deleteRoleTarget.code})`);
+                setDeleteRoleTarget(null);
+              }}
+            >
+              确认删除
+            </button>
+          </>
+        }
+      >
+        <p className="m-0 text-[14px] text-[var(--text-secondary)]">
+          确认删除角色 <strong>{deleteRoleTarget?.name}</strong>（{deleteRoleTarget?.code}）吗？已绑定成员将自动回退至基础访问权限。
+        </p>
       </AppModal>
     </PageContainer>
   );

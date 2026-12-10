@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Download, Plus, RefreshCw, Upload } from 'lucide-react';
+import { Download, Edit3, Plus, RefreshCw, Trash2, Upload } from 'lucide-react';
 import {
   AppModal,
   AppTable,
@@ -62,6 +62,8 @@ export const DictPage: React.FC<DictPageProps> = ({ onToast }) => {
   const [newItemValue, setNewItemValue] = useState('');
   const [newItemBadge, setNewItemBadge] =
     useState<DictItemRow['badgeClass']>('badge-info');
+  const [editItem, setEditItem] = useState<DictItemRow | null>(null);
+  const [editType, setEditType] = useState<DictTypeRow | null>(null);
 
   const filteredTypes = useMemo(() => {
     const q = typeQuery.trim().toLowerCase();
@@ -185,26 +187,55 @@ export const DictPage: React.FC<DictPageProps> = ({ onToast }) => {
             {filteredTypes.map((t) => {
               const active = t.code === activeType;
               return (
-                <button
+                <div
                   key={t.code}
-                  type="button"
                   onClick={() => setActiveType(t.code)}
-                  className={`flex w-full items-center justify-between rounded-[2px] px-2.5 py-2 text-left transition-colors ${
+                  className={`flex w-full items-center justify-between rounded-[4px] px-2.5 py-2 text-left transition-colors cursor-pointer ${
                     active
                       ? 'bg-[var(--primary-soft)] text-[var(--primary)]'
                       : 'hover:bg-[var(--bg-hover)] text-[var(--ink)]'
                   }`}
                 >
-                  <div className="min-w-0">
-                    <div className="truncate text-[12px] font-semibold">
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-[13px] font-semibold">
                       {t.name}
                     </div>
-                    <div className="mono truncate text-[11px] text-[var(--muted-2)]">
+                    <div className="mono truncate text-[12px] text-[var(--muted-2)]">
                       {t.code}
                     </div>
                   </div>
-                  <span className="badge badge-neutral">{t.scope}</span>
-                </button>
+                  <div
+                    className="inline-flex items-center gap-1 ml-2 shrink-0"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm px-1.5"
+                      onClick={() => setEditType({ ...t })}
+                      aria-label={`编辑字典类型 ${t.name}`}
+                    >
+                      <Edit3 size={12} />
+                    </button>
+                    {types.length > 1 && (
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm px-1.5 text-[var(--danger)]"
+                        onClick={() => {
+                          const remaining = types.filter((x) => x.code !== t.code);
+                          setTypes(remaining);
+                          setItems((prev) => prev.filter((i) => i.dictCode !== t.code));
+                          if (activeType === t.code && remaining[0]) {
+                            setActiveType(remaining[0].code);
+                          }
+                          onToast('已删除字典类型', `${t.name} (${t.code})`);
+                        }}
+                        aria-label={`删除字典类型 ${t.name}`}
+                      >
+                        <Trash2 size={12} />
+                      </button>
+                    )}
+                  </div>
+                </div>
               );
             })}
           </div>
@@ -259,26 +290,46 @@ export const DictPage: React.FC<DictPageProps> = ({ onToast }) => {
               {
                 key: 'action',
                 title: '操作',
-                width: '100px',
-                align: 'right',
+                width: '190px',
                 render: (r) => (
-                  <button
-                    type="button"
-                    className="text-[12px] text-[var(--primary)] hover:underline"
-                    onClick={() => {
-                      setItems((prev) =>
-                        prev.map((it) =>
-                          it.id === r.id ? { ...it, enabled: !it.enabled } : it,
-                        ),
-                      );
-                      onToast(
-                        '字典项状态已更新',
-                        `${r.value} 已切换为${r.enabled ? '停用' : '启用'}`,
-                      );
-                    }}
-                  >
-                    {r.enabled ? '停用' : '启用'}
-                  </button>
+                  <div className="table-actions">
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => setEditItem({ ...r })}
+                    >
+                      <Edit3 size={12} />
+                      <span>编辑</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => {
+                        setItems((prev) =>
+                          prev.map((it) =>
+                            it.id === r.id ? { ...it, enabled: !it.enabled } : it,
+                          ),
+                        );
+                        onToast(
+                          '字典项状态已更新',
+                          `${r.value} 已切换为${r.enabled ? '停用' : '启用'}`,
+                        );
+                      }}
+                    >
+                      {r.enabled ? '停用' : '启用'}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm text-[var(--danger)]"
+                      onClick={() => {
+                        setItems((prev) => prev.filter((it) => it.id !== r.id));
+                        onToast('已删除字典项', `${r.label} (${r.value})`);
+                      }}
+                    >
+                      <Trash2 size={12} />
+                      <span>删除</span>
+                    </button>
+                  </div>
                 ),
               },
             ]}
@@ -312,7 +363,7 @@ export const DictPage: React.FC<DictPageProps> = ({ onToast }) => {
               required
             />
           </label>
-          <div className="flex justify-end gap-2 pt-2">
+          <div className="flex justify-start gap-2 pt-2">
             <button
               type="button"
               className="btn"
@@ -369,7 +420,7 @@ export const DictPage: React.FC<DictPageProps> = ({ onToast }) => {
               <option value="badge-neutral">中性灰 (badge-neutral)</option>
             </select>
           </label>
-          <div className="flex justify-end gap-2 pt-2">
+          <div className="flex justify-start gap-2 pt-2">
             <button
               type="button"
               className="btn"
@@ -382,6 +433,129 @@ export const DictPage: React.FC<DictPageProps> = ({ onToast }) => {
             </button>
           </div>
         </form>
+      </AppModal>
+
+      <AppModal
+        open={editType !== null}
+        title={editType ? `编辑字典类型 · ${editType.code}` : ''}
+        onClose={() => setEditType(null)}
+      >
+        {editType && (
+          <div className="space-y-3">
+            <label className="form-field m-0">
+              <span>字典类型名称 *</span>
+              <input
+                value={editType.name}
+                onChange={(e) => setEditType({ ...editType, name: e.target.value })}
+              />
+            </label>
+            <label className="form-field m-0">
+              <span>备注说明</span>
+              <input
+                value={editType.remark}
+                onChange={(e) => setEditType({ ...editType, remark: e.target.value })}
+              />
+            </label>
+            <div className="flex justify-end gap-2 pt-2">
+              <button type="button" className="btn" onClick={() => setEditType(null)}>
+                取消
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => {
+                  if (!editType.name.trim()) return;
+                  setTypes((prev) =>
+                    prev.map((t) => (t.code === editType.code ? editType : t)),
+                  );
+                  onToast('字典类型已更新', editType.name);
+                  setEditType(null);
+                }}
+              >
+                保存修改
+              </button>
+            </div>
+          </div>
+        )}
+      </AppModal>
+
+      <AppModal
+        open={editItem !== null}
+        title={editItem ? `编辑字典项 · ${editItem.label}` : ''}
+        onClose={() => setEditItem(null)}
+      >
+        {editItem && (
+          <div className="space-y-3">
+            <label className="form-field m-0">
+              <span>展示标签 *</span>
+              <input
+                value={editItem.label}
+                onChange={(e) => setEditItem({ ...editItem, label: e.target.value })}
+              />
+            </label>
+            <label className="form-field m-0">
+              <span>字典键值 *</span>
+              <input
+                className="mono"
+                value={editItem.value}
+                onChange={(e) => setEditItem({ ...editItem, value: e.target.value })}
+              />
+            </label>
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="form-field m-0">
+                <span>语义样式</span>
+                <select
+                  value={editItem.badgeClass}
+                  onChange={(e) =>
+                    setEditItem({
+                      ...editItem,
+                      badgeClass: e.target.value as DictItemRow['badgeClass'],
+                    })
+                  }
+                >
+                  <option value="badge-info">信息蓝</option>
+                  <option value="badge-success">正常绿</option>
+                  <option value="badge-warning">告警橙</option>
+                  <option value="badge-danger">风险红</option>
+                  <option value="badge-neutral">中性灰</option>
+                </select>
+              </label>
+              <label className="form-field m-0">
+                <span>排序号</span>
+                <input
+                  type="number"
+                  min={1}
+                  value={editItem.sort}
+                  onChange={(e) =>
+                    setEditItem({
+                      ...editItem,
+                      sort: Math.max(1, Number(e.target.value) || 1),
+                    })
+                  }
+                />
+              </label>
+            </div>
+            <div className="flex justify-end gap-2 pt-2">
+              <button type="button" className="btn" onClick={() => setEditItem(null)}>
+                取消
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => {
+                  if (!editItem.label.trim() || !editItem.value.trim()) return;
+                  setItems((prev) =>
+                    prev.map((it) => (it.id === editItem.id ? editItem : it)),
+                  );
+                  onToast('字典项已更新', `${editItem.label} (${editItem.value})`);
+                  setEditItem(null);
+                }}
+              >
+                保存修改
+              </button>
+            </div>
+          </div>
+        )}
       </AppModal>
     </PageContainer>
   );

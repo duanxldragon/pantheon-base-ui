@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Download, Plus, Trash2, Upload } from 'lucide-react';
+import { Download, Edit3, Plus, Trash2, Upload } from 'lucide-react';
 import {
   AppModal,
   AppTable,
@@ -38,6 +38,8 @@ export const PostListPage: React.FC<PostListPageProps> = ({ onToast }) => {
   const [code, setCode] = useState('');
   const [name, setName] = useState('');
   const [deptName, setDeptName] = useState('平台技术与架构中心');
+  const [editPost, setEditPost] = useState<PostRecord | null>(null);
+  const [deletePost, setDeletePost] = useState<PostRecord | null>(null);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -132,7 +134,7 @@ export const PostListPage: React.FC<PostListPageProps> = ({ onToast }) => {
               <th>归属部门</th>
               <th>在岗人数</th>
               <th>状态</th>
-              <th className="text-right">操作</th>
+              <th className="whitespace-nowrap">操作</th>
             </tr>
           </thead>
           <tbody>
@@ -166,27 +168,45 @@ export const PostListPage: React.FC<PostListPageProps> = ({ onToast }) => {
                     {p.status === 'enabled' ? '启用' : '停用'}
                   </span>
                 </td>
-                <td className="text-right">
-                  <button
-                    type="button"
-                    className="btn btn-ghost btn-sm"
-                    onClick={() => {
-                      setPosts((prev) =>
-                        prev.map((item) =>
-                          item.id === p.id
-                            ? {
-                                ...item,
-                                status:
-                                  item.status === 'enabled' ? 'disabled' : 'enabled',
-                              }
-                            : item,
-                        ),
-                      );
-                      onToast('岗位状态已切换', p.name);
-                    }}
-                  >
-                    {p.status === 'enabled' ? '停用' : '启用'}
-                  </button>
+                <td className="whitespace-nowrap">
+                  <div className="table-actions">
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => setEditPost({ ...p })}
+                    >
+                      <Edit3 size={12} />
+                      <span>编辑</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => {
+                        setPosts((prev) =>
+                          prev.map((item) =>
+                            item.id === p.id
+                              ? {
+                                  ...item,
+                                  status:
+                                    item.status === 'enabled' ? 'disabled' : 'enabled',
+                                }
+                              : item,
+                          ),
+                        );
+                        onToast('岗位状态已切换', p.name);
+                      }}
+                    >
+                      {p.status === 'enabled' ? '停用' : '启用'}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm text-[var(--danger)]"
+                      onClick={() => setDeletePost(p)}
+                    >
+                      <Trash2 size={12} />
+                      <span>删除</span>
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))}
@@ -262,6 +282,111 @@ export const PostListPage: React.FC<PostListPageProps> = ({ onToast }) => {
             </select>
           </label>
         </div>
+      </AppModal>
+
+      <AppModal
+        visible={editPost !== null}
+        size="sm"
+        title={editPost ? `编辑岗位 · ${editPost.name}` : ''}
+        onCancel={() => setEditPost(null)}
+        footer={
+          <>
+            <button type="button" className="btn" onClick={() => setEditPost(null)}>
+              取消
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => {
+                if (!editPost || !editPost.code.trim() || !editPost.name.trim()) return;
+                setPosts((prev) =>
+                  prev.map((item) => (item.id === editPost.id ? editPost : item)),
+                );
+                onToast('岗位已更新', editPost.name);
+                setEditPost(null);
+              }}
+            >
+              保存修改
+            </button>
+          </>
+        }
+      >
+        {editPost && (
+          <div className="flex flex-col gap-3">
+            <label className="form-field m-0">
+              <span>岗位编码 *</span>
+              <input
+                type="text"
+                className="mono"
+                value={editPost.code}
+                onChange={(e) => setEditPost({ ...editPost, code: e.target.value })}
+              />
+            </label>
+            <label className="form-field m-0">
+              <span>岗位名称 *</span>
+              <input
+                type="text"
+                value={editPost.name}
+                onChange={(e) => setEditPost({ ...editPost, name: e.target.value })}
+              />
+            </label>
+            <label className="form-field m-0">
+              <span>归属部门</span>
+              <select
+                value={editPost.deptName}
+                onChange={(e) => setEditPost({ ...editPost, deptName: e.target.value })}
+              >
+                <option value="平台技术与架构中心">平台技术与架构中心</option>
+                <option value="产品与数字化运营部">产品与数字化运营部</option>
+                <option value="企业客户交付部">企业客户交付部</option>
+                <option value="内控与安全合规部">内控与安全合规部</option>
+                <option value="数字化创新实验室">数字化创新实验室</option>
+              </select>
+            </label>
+            <label className="form-field m-0">
+              <span>排序号</span>
+              <input
+                type="number"
+                min={1}
+                value={editPost.sort}
+                onChange={(e) =>
+                  setEditPost({ ...editPost, sort: Math.max(1, Number(e.target.value) || 1) })
+                }
+              />
+            </label>
+          </div>
+        )}
+      </AppModal>
+
+      <AppModal
+        visible={deletePost !== null}
+        size="sm"
+        title="确认删除岗位"
+        onCancel={() => setDeletePost(null)}
+        footer={
+          <>
+            <button type="button" className="btn" onClick={() => setDeletePost(null)}>
+              取消
+            </button>
+            <button
+              type="button"
+              className="btn btn-danger"
+              onClick={() => {
+                if (!deletePost) return;
+                setPosts((prev) => prev.filter((item) => item.id !== deletePost.id));
+                setSelectedIds((prev) => prev.filter((id) => id !== deletePost.id));
+                onToast('已删除岗位', `${deletePost.name} (${deletePost.code})`);
+                setDeletePost(null);
+              }}
+            >
+              确认删除
+            </button>
+          </>
+        }
+      >
+        <p className="m-0 text-[14px] text-[var(--text-secondary)]">
+          确认删除岗位 <strong>{deletePost?.name}</strong>（{deletePost?.code}）吗？
+        </p>
       </AppModal>
     </PageContainer>
   );

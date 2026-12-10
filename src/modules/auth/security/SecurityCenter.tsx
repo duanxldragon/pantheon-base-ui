@@ -255,7 +255,7 @@ export const SecurityCenter: React.FC<SecurityCenterProps> = ({ onView, onToast 
           <section className="panel p-4">
             <div className="flex items-center gap-2 mb-3">
               <KeyRound size={15} className="text-[var(--primary)]" />
-              <strong className="text-[13.5px]">修改登录密码</strong>
+              <strong className="text-[14px]">修改登录密码</strong>
             </div>
             <form
               onSubmit={handlePasswordPrecheck}
@@ -319,7 +319,7 @@ export const SecurityCenter: React.FC<SecurityCenterProps> = ({ onView, onToast 
                   <th>来源 IP</th>
                   <th>登录时间</th>
                   <th>最近活跃</th>
-                  <th className="text-right">操作</th>
+                  <th className="whitespace-nowrap">操作</th>
                 </tr>
               </thead>
               <tbody>
@@ -338,7 +338,7 @@ export const SecurityCenter: React.FC<SecurityCenterProps> = ({ onView, onToast 
                       <DateTimeMeta value={s.loginAt} />
                     </td>
                     <td>{s.lastActive}</td>
-                    <td className="text-right">
+                    <td className="whitespace-nowrap">
                       {!s.current && (
                         <button
                           type="button"

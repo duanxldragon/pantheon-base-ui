@@ -11,7 +11,7 @@ const DateTimeMeta: React.FC<DateTimeMetaProps> = ({ value, secondary }) => {
   }
   return (
     <span className="inline-flex flex-col leading-tight tabular">
-      <time className="mono text-[12.5px] text-[var(--text-primary)]">{value}</time>
+      <time className="mono text-[13px] text-[var(--text-primary)]">{value}</time>
       {secondary && (
         <small className="text-[11px] text-[var(--text-muted)] mt-0.5">{secondary}</small>
       )}

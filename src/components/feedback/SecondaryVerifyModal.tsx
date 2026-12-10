@@ -65,7 +65,7 @@ const SecondaryVerifyModal: React.FC<SecondaryVerifyModalProps> = ({
       <div className="flex flex-col gap-3">
         <div className="insight-box mb-0 flex items-start gap-2">
           <ShieldAlert size={16} className="text-[#b54708] shrink-0 mt-0.5" />
-          <div className="text-[12.5px]">
+          <div className="text-[13px]">
             <strong>受保护操作：{actionTitle}</strong>
             {targetDescription && <p className="m-0 mt-0.5">{targetDescription}</p>}
           </div>

@@ -27,8 +27,8 @@ const PasswordInput: React.FC<PasswordInputProps> = ({
   const [visible, setVisible] = useState(false);
 
   return (
-    <div className="search-input-wrap max-w-none w-full h-10">
-      {showPrefixIcon && <Lock size={15} className="shrink-0" />}
+    <div className="login-input-box w-full">
+      {showPrefixIcon && <Lock size={15} className="shrink-0 text-[var(--text-muted)]" />}
       <input
         type={visible ? 'text' : 'password'}
         value={value}
@@ -47,7 +47,7 @@ const PasswordInput: React.FC<PasswordInputProps> = ({
       <button
         type="button"
         disabled={disabled}
-        className="border-0 bg-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1 cursor-pointer"
+        className="border-0 bg-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1 cursor-pointer inline-flex items-center justify-center"
         onClick={() => setVisible((v) => !v)}
         aria-label={visible ? '隐藏密码' : '显示密码'}
       >

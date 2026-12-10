@@ -242,7 +242,7 @@ const Login: React.FC<LoginProps> = ({ notice, onLoginSuccess, brandOverride }) 
               <strong className="block text-[18px] font-bold text-[var(--text-primary)]">
                 {publicSettings.siteName}
               </strong>
-              <span className="text-[12.5px] text-[var(--text-secondary)]">
+              <span className="text-[13px] text-[var(--text-secondary)]">
                 {subtitle}
               </span>
             </div>
@@ -374,17 +374,17 @@ const Login: React.FC<LoginProps> = ({ notice, onLoginSuccess, brandOverride }) 
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
             <label className="form-field m-0">
               <span>{copy.userLabel}</span>
-              <div className="search-input-wrap max-w-none w-full">
-                <User size={14} />
+              <div className="login-input-box w-full">
+                <User size={15} className="shrink-0 text-[var(--text-muted)]" />
                 <input
                   type="text"
                   value={username}
                   disabled={Boolean(mfaChallenge)}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="admin"
+                  placeholder="请输入登录账号"
                   autoComplete="username"
                 />
               </div>
@@ -414,7 +414,7 @@ const Login: React.FC<LoginProps> = ({ notice, onLoginSuccess, brandOverride }) 
                 {mfaChallenge.setupRequired && (
                   <div className="flex items-center gap-3 flex-wrap">
                     <PseudoQrMatrixSvg />
-                    <div className="flex-1 min-w-[160px] text-[11.5px]">
+                    <div className="flex-1 min-w-[160px] text-[12px]">
                       <span className="block text-[var(--text-muted)] mb-1">
                         手动绑定密钥：
                       </span>
@@ -454,7 +454,7 @@ const Login: React.FC<LoginProps> = ({ notice, onLoginSuccess, brandOverride }) 
 
             <button
               type="submit"
-              className="btn btn-primary h-9 w-full font-semibold mt-1"
+              className="btn btn-primary h-10 w-full font-semibold mt-1 text-[14px]"
               disabled={submitting}
             >
               {submitting

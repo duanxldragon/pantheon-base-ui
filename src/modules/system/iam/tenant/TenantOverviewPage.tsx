@@ -95,7 +95,7 @@ export const TenantOverviewPage: React.FC<TenantOverviewPageProps> = ({
               <th>自定义角色上限</th>
               <th>审计保留周期</th>
               <th>低代码引擎</th>
-              <th className="text-right">操作</th>
+              <th className="whitespace-nowrap">操作</th>
             </tr>
           </thead>
           <tbody>
@@ -119,7 +119,7 @@ export const TenantOverviewPage: React.FC<TenantOverviewPageProps> = ({
                 <td className="tabular">{p.maxRoles}</td>
                 <td className="tabular">{p.auditDays}</td>
                 <td>{p.lowcodeEnabled}</td>
-                <td className="text-right">
+                <td className="whitespace-nowrap">
                   <button
                     type="button"
                     className="btn btn-ghost btn-sm"
@@ -150,7 +150,7 @@ export const TenantOverviewPage: React.FC<TenantOverviewPageProps> = ({
               <th>租户管理员</th>
               <th>成员配额使用</th>
               <th>部门 / 角色</th>
-              <th className="text-right">成员治理</th>
+              <th className="whitespace-nowrap">成员治理</th>
             </tr>
           </thead>
           <tbody>
@@ -176,7 +176,7 @@ export const TenantOverviewPage: React.FC<TenantOverviewPageProps> = ({
                   <td className="tabular">
                     {t.deptsUsed} 部门 · {t.rolesUsed} 角色
                   </td>
-                  <td className="text-right">
+                  <td className="whitespace-nowrap">
                     <button
                       type="button"
                       className="btn btn-ghost btn-sm"

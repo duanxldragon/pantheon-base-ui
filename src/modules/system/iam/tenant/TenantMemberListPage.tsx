@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Trash2, UserPlus } from 'lucide-react';
+import { Edit3, Trash2, UserPlus } from 'lucide-react';
 import {
   AppModal,
   AppTable,
@@ -41,6 +41,7 @@ export const TenantMemberListPage: React.FC<TenantMemberListPageProps> = ({
   const [targetTenant, setTargetTenant] = useState('tn-order');
   const [memberUser, setMemberUser] = useState('');
   const [memberRole, setMemberRole] = useState('租户协作成员');
+  const [editBinding, setEditBinding] = useState<TenantMemberBinding | null>(null);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -99,7 +100,7 @@ export const TenantMemberListPage: React.FC<TenantMemberListPageProps> = ({
               <th>归属租户</th>
               <th>租户内角色</th>
               <th>加入时间</th>
-              <th className="text-right">操作</th>
+              <th className="whitespace-nowrap">操作</th>
             </tr>
           </thead>
           <tbody>
@@ -107,7 +108,7 @@ export const TenantMemberListPage: React.FC<TenantMemberListPageProps> = ({
               <tr key={r.id}>
                 <td>
                   <strong className="text-[var(--text-primary)]">{r.nickname}</strong>{' '}
-                  <span className="mono text-[11.5px] text-[var(--text-muted)]">
+                  <span className="mono text-[12px] text-[var(--text-muted)]">
                     @{r.username}
                   </span>
                 </td>
@@ -118,18 +119,28 @@ export const TenantMemberListPage: React.FC<TenantMemberListPageProps> = ({
                 <td>
                   <DateTimeMeta value={r.joinedAt} />
                 </td>
-                <td className="text-right">
-                  <button
-                    type="button"
-                    className="btn btn-ghost btn-sm text-[var(--danger)]"
-                    onClick={() => {
-                      setRows((prev) => prev.filter((x) => x.id !== r.id));
-                      onToast('已移除租户成员', `@${r.username}`);
-                    }}
-                  >
-                    <Trash2 size={12} />
-                    <span>移除</span>
-                  </button>
+                <td className="whitespace-nowrap">
+                  <div className="table-actions">
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => setEditBinding({ ...r })}
+                    >
+                      <Edit3 size={12} />
+                      <span>编辑角色</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm text-[var(--danger)]"
+                      onClick={() => {
+                        setRows((prev) => prev.filter((x) => x.id !== r.id));
+                        onToast('已移除租户成员', `@${r.username}`);
+                      }}
+                    >
+                      <Trash2 size={12} />
+                      <span>移除</span>
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))}
@@ -212,6 +223,63 @@ export const TenantMemberListPage: React.FC<TenantMemberListPageProps> = ({
             </select>
           </label>
         </div>
+      </AppModal>
+
+      <AppModal
+        visible={editBinding !== null}
+        size="sm"
+        title={editBinding ? `修改租户角色 · @${editBinding.username}` : ''}
+        onCancel={() => setEditBinding(null)}
+        footer={
+          <>
+            <button type="button" className="btn" onClick={() => setEditBinding(null)}>
+              取消
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => {
+                if (!editBinding) return;
+                setRows((prev) =>
+                  prev.map((x) => (x.id === editBinding.id ? editBinding : x)),
+                );
+                onToast('租户成员角色已更新', `@${editBinding.username} → ${editBinding.tenantRole}`);
+                setEditBinding(null);
+              }}
+            >
+              保存修改
+            </button>
+          </>
+        }
+      >
+        {editBinding && (
+          <div className="flex flex-col gap-3">
+            <label className="form-field m-0">
+              <span>成员姓名</span>
+              <input
+                type="text"
+                value={editBinding.nickname}
+                onChange={(e) =>
+                  setEditBinding({ ...editBinding, nickname: e.target.value })
+                }
+              />
+            </label>
+            <label className="form-field m-0">
+              <span>租户角色</span>
+              <select
+                value={editBinding.tenantRole}
+                onChange={(e) =>
+                  setEditBinding({ ...editBinding, tenantRole: e.target.value })
+                }
+              >
+                <option value="租户管理员">租户管理员</option>
+                <option value="技术架构协作者">技术架构协作者</option>
+                <option value="租户协作成员">租户协作成员</option>
+                <option value="只读观察员">只读观察员</option>
+              </select>
+            </label>
+          </div>
+        )}
       </AppModal>
     </PageContainer>
   );

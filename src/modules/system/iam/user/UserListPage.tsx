@@ -2,9 +2,11 @@ import React, { useMemo, useState } from 'react';
 import {
   Building2,
   Download,
+  Edit3,
   Eye,
   KeyRound,
   Plus,
+  Power,
   ShieldCheck,
   Trash2,
   Upload,
@@ -152,6 +154,45 @@ export const UserListPage: React.FC<UserListPageProps> = ({
   const [resetPwd, setResetPwd] = useState('');
   const [verifyResetOpen, setVerifyResetOpen] = useState(false);
 
+  const [editTarget, setEditTarget] = useState<SysUserRecord | null>(null);
+  const [editNickname, setEditNickname] = useState('');
+  const [editDept, setEditDept] = useState('tech');
+  const [editRole, setEditRole] = useState('部门业务主管');
+  const [editEmail, setEditEmail] = useState('');
+  const [editPhone, setEditPhone] = useState('');
+  const [deleteTarget, setDeleteTarget] = useState<SysUserRecord | null>(null);
+
+  const openEditModal = (u: SysUserRecord) => {
+    setEditTarget(u);
+    setEditNickname(u.nickname);
+    setEditDept(u.deptId);
+    setEditRole(u.roles[0] || '部门业务主管');
+    setEditEmail(u.email);
+    setEditPhone(u.phone);
+  };
+
+  const handleSaveEdit = () => {
+    if (!editTarget || !editNickname.trim()) return;
+    const deptObj = DEPT_TREE.find((d) => d.id === editDept) || DEPT_TREE[1];
+    setUsers((prev) =>
+      prev.map((item) =>
+        item.id === editTarget.id
+          ? {
+              ...item,
+              nickname: editNickname.trim(),
+              deptId: deptObj.id,
+              deptName: deptObj.name,
+              roles: [editRole],
+              email: editEmail.trim() || item.email,
+              phone: editPhone.trim() || item.phone,
+            }
+          : item,
+      ),
+    );
+    onToast('用户信息已更新', `@${editTarget.username} (${editNickname.trim()})`);
+    setEditTarget(null);
+  };
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return users.filter((u) => {
@@ -227,11 +268,11 @@ export const UserListPage: React.FC<UserListPageProps> = ({
         </>
       }
     >
-      <div className="grid grid-cols-1 lg:grid-cols-[224px_minmax(0,1fr)] gap-3.5 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[192px_minmax(0,1fr)] gap-3 items-start">
         <aside className="panel p-2.5">
           <div className="flex items-center gap-2 px-2 py-1.5 mb-1 border-b border-[var(--border-subtle)]">
             <Building2 size={14} className="text-[var(--primary)]" />
-            <strong className="text-[12.5px]">组织部门</strong>
+            <strong className="text-[13px]">组织部门</strong>
           </div>
           <div className="flex flex-col gap-0.5">
             {DEPT_TREE.map((dept) => {
@@ -245,7 +286,7 @@ export const UserListPage: React.FC<UserListPageProps> = ({
                   type="button"
                   key={dept.id}
                   onClick={() => setDeptFilter(dept.id)}
-                  className={`shell-menu-item justify-between text-[12.5px] ${
+                  className={`shell-menu-item justify-between text-[13px] ${
                     active ? 'active' : ''
                   }`}
                 >
@@ -268,21 +309,55 @@ export const UserListPage: React.FC<UserListPageProps> = ({
             selectedCount={selectedIds.length}
             onClear={() => setSelectedIds([])}
             actions={
-              <button
-                type="button"
-                className="btn btn-sm btn-danger"
-                onClick={() => {
-                  const rm = new Set(selectedIds);
-                  setUsers((prev) =>
-                    prev.filter((u) => u.username === 'admin' || !rm.has(u.id)),
-                  );
-                  setSelectedIds([]);
-                  onToast('已执行批量删除', '内置 admin 账号自动受保护保留');
-                }}
-              >
-                <Trash2 size={12} />
-                <span>批量删除</span>
-              </button>
+              <div className="inline-flex items-center gap-1.5">
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => {
+                    const rm = new Set(selectedIds);
+                    setUsers((prev) =>
+                      prev.map((u) => (rm.has(u.id) ? { ...u, status: 'enabled' } : u)),
+                    );
+                    setSelectedIds([]);
+                    onToast('已批量启用用户', `共启用 ${rm.size} 个账号`);
+                  }}
+                >
+                  <span>批量启用</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => {
+                    const rm = new Set(selectedIds);
+                    setUsers((prev) =>
+                      prev.map((u) =>
+                        u.username !== 'admin' && rm.has(u.id)
+                          ? { ...u, status: 'disabled' }
+                          : u,
+                      ),
+                    );
+                    setSelectedIds([]);
+                    onToast('已批量停用用户', `共停用 ${rm.size} 个账号`);
+                  }}
+                >
+                  <span>批量停用</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-danger"
+                  onClick={() => {
+                    const rm = new Set(selectedIds);
+                    setUsers((prev) =>
+                      prev.filter((u) => u.username === 'admin' || !rm.has(u.id)),
+                    );
+                    setSelectedIds([]);
+                    onToast('已执行批量删除', '内置 admin 账号自动受保护保留');
+                  }}
+                >
+                  <Trash2 size={12} />
+                  <span>批量删除</span>
+                </button>
+              </div>
             }
           />
 
@@ -317,7 +392,7 @@ export const UserListPage: React.FC<UserListPageProps> = ({
                 <th>MFA</th>
                 <th>状态</th>
                 <th>最近登录</th>
-                <th className="text-right">操作</th>
+                <th className="whitespace-nowrap">操作</th>
               </tr>
             </thead>
             <tbody>
@@ -361,7 +436,7 @@ export const UserListPage: React.FC<UserListPageProps> = ({
                       {u.roles.map((r) => (
                         <span
                           key={r}
-                          className="text-[11px] px-1.5 py-0.5 rounded bg-[var(--primary-soft)] text-[var(--primary)] font-medium"
+                          className="text-[12px] px-2 py-0.5 rounded bg-[var(--primary-soft)] text-[var(--primary)] font-medium whitespace-nowrap"
                         >
                           {r}
                         </span>
@@ -384,11 +459,16 @@ export const UserListPage: React.FC<UserListPageProps> = ({
                       {u.status === 'enabled' ? '启用' : '停用'}
                     </span>
                   </td>
-                  <td>
-                    <DateTimeMeta value={u.lastLoginAt} />
+                  <td className="whitespace-nowrap">
+                    <span className="block mono text-[12px] text-[var(--text-primary)]">
+                      {u.lastLoginAt.split(' ')[0]}
+                    </span>
+                    <small className="block mono text-[12px] text-[var(--text-muted)]">
+                      {u.lastLoginAt.split(' ')[1] ?? ''}
+                    </small>
                   </td>
-                  <td className="text-right">
-                    <div className="inline-flex items-center gap-1">
+                  <td className="whitespace-nowrap">
+                    <div className="table-actions">
                       <button
                         type="button"
                         className="btn btn-ghost btn-sm"
@@ -396,6 +476,14 @@ export const UserListPage: React.FC<UserListPageProps> = ({
                       >
                         <Eye size={12} />
                         <span>详情</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        onClick={() => openEditModal(u)}
+                      >
+                        <Edit3 size={12} />
+                        <span>编辑</span>
                       </button>
                       <button
                         type="button"
@@ -408,6 +496,40 @@ export const UserListPage: React.FC<UserListPageProps> = ({
                         <KeyRound size={12} />
                         <span>改密</span>
                       </button>
+                      {u.username !== 'admin' && (
+                        <>
+                          <button
+                            type="button"
+                            className="btn btn-ghost btn-sm"
+                            onClick={() => {
+                              const nextStatus =
+                                u.status === 'enabled' ? 'disabled' : 'enabled';
+                              setUsers((prev) =>
+                                prev.map((item) =>
+                                  item.id === u.id
+                                    ? { ...item, status: nextStatus }
+                                    : item,
+                                ),
+                              );
+                              onToast(
+                                `账号已${nextStatus === 'enabled' ? '启用' : '停用'}`,
+                                `@${u.username}`,
+                              );
+                            }}
+                          >
+                            <Power size={12} />
+                            <span>{u.status === 'enabled' ? '停用' : '启用'}</span>
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-ghost btn-sm text-[var(--danger)]"
+                            onClick={() => setDeleteTarget(u)}
+                          >
+                            <Trash2 size={12} />
+                            <span>删除</span>
+                          </button>
+                        </>
+                      )}
                     </div>
                   </td>
                 </tr>
@@ -532,6 +654,103 @@ export const UserListPage: React.FC<UserListPageProps> = ({
           onToast('密码已安全重置', `@${targetName}`);
         }}
       />
+
+      <AppModal
+        visible={editTarget !== null}
+        title={editTarget ? `编辑用户 · @${editTarget.username}` : ''}
+        onCancel={() => setEditTarget(null)}
+        footer={
+          <>
+            <button type="button" className="btn" onClick={() => setEditTarget(null)}>
+              取消
+            </button>
+            <button type="button" className="btn btn-primary" onClick={handleSaveEdit}>
+              保存修改
+            </button>
+          </>
+        }
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label className="form-field m-0">
+            <span>姓名 *</span>
+            <input
+              type="text"
+              value={editNickname}
+              onChange={(e) => setEditNickname(e.target.value)}
+            />
+          </label>
+          <label className="form-field m-0">
+            <span>所属部门</span>
+            <select value={editDept} onChange={(e) => setEditDept(e.target.value)}>
+              {DEPT_TREE.filter((d) => d.id !== 'all').map((d) => (
+                <option key={d.id} value={d.id}>
+                  {d.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="form-field m-0">
+            <span>主角色</span>
+            <select
+              value={editRole}
+              disabled={editTarget?.username === 'admin'}
+              onChange={(e) => setEditRole(e.target.value)}
+            >
+              <option value="平台超级管理员">平台超级管理员</option>
+              <option value="部门业务主管">部门业务主管</option>
+              <option value="租户运营管理员">租户运营管理员</option>
+              <option value="只读合规审计员">只读合规审计员</option>
+            </select>
+          </label>
+          <label className="form-field m-0">
+            <span>手机号</span>
+            <input
+              type="text"
+              value={editPhone}
+              onChange={(e) => setEditPhone(e.target.value)}
+            />
+          </label>
+          <label className="form-field sm:col-span-2 m-0">
+            <span>电子邮箱</span>
+            <input
+              type="email"
+              value={editEmail}
+              onChange={(e) => setEditEmail(e.target.value)}
+            />
+          </label>
+        </div>
+      </AppModal>
+
+      <AppModal
+        visible={deleteTarget !== null}
+        size="sm"
+        title="确认删除用户"
+        onCancel={() => setDeleteTarget(null)}
+        footer={
+          <>
+            <button type="button" className="btn" onClick={() => setDeleteTarget(null)}>
+              取消
+            </button>
+            <button
+              type="button"
+              className="btn btn-danger"
+              onClick={() => {
+                if (!deleteTarget) return;
+                setUsers((prev) => prev.filter((u) => u.id !== deleteTarget.id));
+                setSelectedIds((prev) => prev.filter((id) => id !== deleteTarget.id));
+                onToast('已删除用户', `@${deleteTarget.username} (${deleteTarget.nickname})`);
+                setDeleteTarget(null);
+              }}
+            >
+              确认删除
+            </button>
+          </>
+        }
+      >
+        <p className="m-0 text-[14px] text-[var(--text-secondary)]">
+          确认删除系统账号 <strong>{deleteTarget?.nickname}</strong>（@{deleteTarget?.username}）吗？删除后该账号的在线会话与角色绑定将立即失效。
+        </p>
+      </AppModal>
     </PageContainer>
   );
 };

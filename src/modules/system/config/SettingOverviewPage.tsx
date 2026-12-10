@@ -1,14 +1,18 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   Building2,
   Clock,
+  Edit3,
   FileSearch,
   Globe,
   Lock,
+  Plus,
   RefreshCw,
+  Trash2,
 } from 'lucide-react';
 import {
+  AppModal,
   AppTable,
   DateTimeMeta,
   GovernanceSummaryBar,
@@ -149,22 +153,42 @@ export const SettingOverviewPage: React.FC<SettingOverviewPageProps> = ({
   onToast,
 }) => {
   const settings = usePublicSettings();
+  const [audits, setAudits] = useState<SettingAuditRecord[]>(RECENT_SETTING_AUDITS);
+  const [addOpen, setAddOpen] = useState(false);
+  const [editRecord, setEditRecord] = useState<SettingAuditRecord | null>(null);
+  const [paramGroup, setParamGroup] = useState<SettingGroupKey>('site');
+  const [paramKey, setParamKey] = useState('');
+  const [paramVal, setParamVal] = useState('');
 
   return (
     <PageContainer
       title="系统参数设置"
       description="按领域分组管理站点品牌、认证安全策略、会话超时与审计保留期，点击任意分组进入明细配置。"
       actions={
-        <button
-          type="button"
-          className="btn btn-primary"
-          onClick={() =>
-            onToast('参数缓存已刷新', 'Redis sys:setting:* 与前端公开配置快照已同步')
-          }
-        >
-          <RefreshCw size={13} />
-          <span>刷新配置缓存</span>
-        </button>
+        <>
+          <button
+            type="button"
+            className="btn"
+            onClick={() =>
+              onToast('参数缓存已刷新', 'Redis sys:setting:* 与前端公开配置快照已同步')
+            }
+          >
+            <RefreshCw size={13} />
+            <span>刷新配置缓存</span>
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => {
+              setParamKey('');
+              setParamVal('');
+              setAddOpen(true);
+            }}
+          >
+            <Plus size={13} />
+            <span>新增参数项</span>
+          </button>
+        </>
       }
     >
       <GovernanceSummaryBar
@@ -241,7 +265,7 @@ export const SettingOverviewPage: React.FC<SettingOverviewPageProps> = ({
           </span>
         </div>
         <AppTable
-          data={RECENT_SETTING_AUDITS}
+          data={audits}
           rowKey={(r) => r.id}
           columns={[
             {
@@ -250,7 +274,7 @@ export const SettingOverviewPage: React.FC<SettingOverviewPageProps> = ({
               render: (r) => (
                 <button
                   type="button"
-                  className="mono text-[12px] font-medium text-[var(--primary)] hover:underline"
+                  className="mono text-[13px] font-medium text-[var(--primary)] hover:underline"
                   onClick={() => onOpenGroup(r.groupKey)}
                 >
                   {r.paramKey}
@@ -265,9 +289,9 @@ export const SettingOverviewPage: React.FC<SettingOverviewPageProps> = ({
             },
             {
               key: 'diff',
-              title: '变更前后',
+              title: '当前生效值 / 变更',
               render: (r) => (
-                <span className="mono text-[12px]">
+                <span className="mono text-[13px]">
                   <span className="text-[var(--muted-2)]">{r.oldVal}</span>
                   <span className="mx-1.5 text-[var(--muted-2)]">→</span>
                   <span className="font-medium text-[var(--ink)]">{r.newVal}</span>
@@ -278,7 +302,7 @@ export const SettingOverviewPage: React.FC<SettingOverviewPageProps> = ({
               key: 'operator',
               title: '操作人',
               width: '120px',
-              render: (r) => <span className="mono text-[12px]">@{r.operator}</span>,
+              render: (r) => <span className="mono text-[13px]">@{r.operator}</span>,
             },
             {
               key: 'updatedAt',
@@ -286,9 +310,168 @@ export const SettingOverviewPage: React.FC<SettingOverviewPageProps> = ({
               width: '165px',
               render: (r) => <DateTimeMeta value={r.updatedAt} />,
             },
+            {
+              key: 'actions',
+              title: '操作',
+              width: '190px',
+              render: (r) => (
+                <div className="table-actions">
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => setEditRecord({ ...r })}
+                  >
+                    <Edit3 size={12} />
+                    <span>编辑</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => onOpenGroup(r.groupKey)}
+                  >
+                    <span>分组配置</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm text-[var(--danger)]"
+                    onClick={() => {
+                      setAudits((prev) => prev.filter((item) => item.id !== r.id));
+                      onToast('已删除自定义参数项', r.paramKey);
+                    }}
+                  >
+                    <Trash2 size={12} />
+                    <span>删除</span>
+                  </button>
+                </div>
+              ),
+            },
           ]}
         />
       </div>
+
+      <AppModal
+        visible={addOpen}
+        size="sm"
+        title="新增系统参数项"
+        onCancel={() => setAddOpen(false)}
+        footer={
+          <>
+            <button type="button" className="btn" onClick={() => setAddOpen(false)}>
+              取消
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => {
+                if (!paramKey.trim() || !paramVal.trim()) return;
+                setAudits((prev) => [
+                  {
+                    id: `sa-${Date.now()}`,
+                    groupKey: paramGroup,
+                    paramKey: paramKey.trim(),
+                    oldVal: '(新增)',
+                    newVal: paramVal.trim(),
+                    operator: 'admin',
+                    updatedAt: '2026-12-10 10:08:00',
+                  },
+                  ...prev,
+                ]);
+                onToast('已新增系统参数', `${paramKey.trim()} = ${paramVal.trim()}`);
+                setAddOpen(false);
+              }}
+            >
+              保存参数
+            </button>
+          </>
+        }
+      >
+        <div className="flex flex-col gap-3">
+          <label className="form-field m-0">
+            <span>所属领域分组</span>
+            <select
+              value={paramGroup}
+              onChange={(e) => setParamGroup(e.target.value as SettingGroupKey)}
+            >
+              {SETTING_GROUPS.map((g) => (
+                <option key={g.key} value={g.key}>
+                  {g.title} ({g.codePrefix})
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="form-field m-0">
+            <span>参数键 (Key) *</span>
+            <input
+              type="text"
+              className="mono"
+              value={paramKey}
+              onChange={(e) => setParamKey(e.target.value)}
+              placeholder="sys.site.support_contact"
+            />
+          </label>
+          <label className="form-field m-0">
+            <span>参数值 (Value) *</span>
+            <input
+              type="text"
+              value={paramVal}
+              onChange={(e) => setParamVal(e.target.value)}
+              placeholder="sre-support@pantheon.internal"
+            />
+          </label>
+        </div>
+      </AppModal>
+
+      <AppModal
+        visible={editRecord !== null}
+        size="sm"
+        title={editRecord ? `修改参数值 · ${editRecord.paramKey}` : ''}
+        onCancel={() => setEditRecord(null)}
+        footer={
+          <>
+            <button type="button" className="btn" onClick={() => setEditRecord(null)}>
+              取消
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => {
+                if (!editRecord || !editRecord.newVal.trim()) return;
+                setAudits((prev) =>
+                  prev.map((item) =>
+                    item.id === editRecord.id
+                      ? { ...editRecord, updatedAt: '刚刚' }
+                      : item,
+                  ),
+                );
+                onToast('参数值已更新', `${editRecord.paramKey} → ${editRecord.newVal}`);
+                setEditRecord(null);
+              }}
+            >
+              保存修改
+            </button>
+          </>
+        }
+      >
+        {editRecord && (
+          <div className="flex flex-col gap-3">
+            <label className="form-field m-0">
+              <span>参数键</span>
+              <input type="text" className="mono" value={editRecord.paramKey} disabled />
+            </label>
+            <label className="form-field m-0">
+              <span>参数新值 *</span>
+              <input
+                type="text"
+                className="mono"
+                value={editRecord.newVal}
+                onChange={(e) =>
+                  setEditRecord({ ...editRecord, newVal: e.target.value })
+                }
+              />
+            </label>
+          </div>
+        )}
+      </AppModal>
     </PageContainer>
   );
 };

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Building2, Download, Network, Plus, Upload } from 'lucide-react';
+import { Building2, Download, Edit3, Network, Plus, Trash2, Upload } from 'lucide-react';
 import {
   AppModal,
   AppTable,
@@ -36,6 +36,8 @@ export const DeptListPage: React.FC<DeptListPageProps> = ({ onToast }) => {
   const [createOpen, setCreateOpen] = useState(false);
   const [newName, setNewName] = useState('');
   const [newLeader, setNewLeader] = useState('');
+  const [editDept, setEditDept] = useState<DeptNodeRow | null>(null);
+  const [deleteDept, setDeleteDept] = useState<DeptNodeRow | null>(null);
 
   const rootDept = depts[0];
   const childDepts = depts.slice(1);
@@ -107,14 +109,15 @@ export const DeptListPage: React.FC<DeptListPageProps> = ({ onToast }) => {
                 <th>成员数</th>
                 <th>关联岗位</th>
                 <th>治理状态</th>
+                <th className="whitespace-nowrap">操作</th>
               </tr>
             </thead>
             <tbody>
               {depts.map((d) => (
                 <tr key={d.id}>
-                  <td style={{ paddingLeft: d.level === 1 ? '32px' : undefined }}>
+                  <td style={{ paddingLeft: d.level === 1 ? '32px' : d.level >= 2 ? '56px' : undefined }}>
                     <strong className="text-[var(--text-primary)]">
-                      {d.level === 1 ? '├─ ' : ''}
+                      {d.level >= 1 ? '├─ ' : ''}
                       {d.name}
                     </strong>
                   </td>
@@ -131,6 +134,36 @@ export const DeptListPage: React.FC<DeptListPageProps> = ({ onToast }) => {
                       {d.status}
                     </span>
                   </td>
+                  <td className="whitespace-nowrap">
+                    <div className="table-actions">
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        onClick={() => setCreateOpen(true)}
+                      >
+                        <Plus size={12} />
+                        <span>新增下级</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        onClick={() => setEditDept({ ...d })}
+                      >
+                        <Edit3 size={12} />
+                        <span>编辑</span>
+                      </button>
+                      {d.level > 0 && (
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-sm text-[var(--danger)]"
+                          onClick={() => setDeleteDept(d)}
+                        >
+                          <Trash2 size={12} />
+                          <span>删除</span>
+                        </button>
+                      )}
+                    </div>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -141,7 +174,7 @@ export const DeptListPage: React.FC<DeptListPageProps> = ({ onToast }) => {
               <strong className="block text-[14px] text-[var(--text-primary)]">
                 {rootDept.name}
               </strong>
-              <small className="text-[11.5px] text-[var(--text-muted)]">
+              <small className="text-[12px] text-[var(--text-muted)]">
                 负责人：{rootDept.leader} · {rootDept.members} 人
               </small>
             </div>
@@ -163,7 +196,7 @@ export const DeptListPage: React.FC<DeptListPageProps> = ({ onToast }) => {
                   <strong className="block text-[13px] text-[var(--text-primary)]">
                     {cd.name}
                   </strong>
-                  <small className="block text-[11.5px] text-[var(--text-muted)] mt-1">
+                  <small className="block text-[12px] text-[var(--text-muted)] mt-1">
                     {cd.leader} · {cd.members} 人
                   </small>
                 </div>
@@ -231,6 +264,100 @@ export const DeptListPage: React.FC<DeptListPageProps> = ({ onToast }) => {
             />
           </label>
         </div>
+      </AppModal>
+
+      <AppModal
+        visible={editDept !== null}
+        size="sm"
+        title={editDept ? `编辑部门 · ${editDept.name}` : ''}
+        onCancel={() => setEditDept(null)}
+        footer={
+          <>
+            <button type="button" className="btn" onClick={() => setEditDept(null)}>
+              取消
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => {
+                if (!editDept || !editDept.name.trim()) return;
+                setDepts((prev) =>
+                  prev.map((d) => (d.id === editDept.id ? editDept : d)),
+                );
+                onToast('部门信息已更新', editDept.name);
+                setEditDept(null);
+              }}
+            >
+              保存修改
+            </button>
+          </>
+        }
+      >
+        {editDept && (
+          <div className="flex flex-col gap-3">
+            <label className="form-field m-0">
+              <span>部门名称 *</span>
+              <input
+                type="text"
+                value={editDept.name}
+                onChange={(e) => setEditDept({ ...editDept, name: e.target.value })}
+              />
+            </label>
+            <label className="form-field m-0">
+              <span>部门负责人</span>
+              <input
+                type="text"
+                value={editDept.leader}
+                onChange={(e) => setEditDept({ ...editDept, leader: e.target.value })}
+              />
+            </label>
+            <label className="form-field m-0">
+              <span>治理状态</span>
+              <select
+                value={editDept.status}
+                onChange={(e) =>
+                  setEditDept({
+                    ...editDept,
+                    status: e.target.value as '正常' | '待补岗位',
+                  })
+                }
+              >
+                <option value="正常">正常</option>
+                <option value="待补岗位">待补岗位</option>
+              </select>
+            </label>
+          </div>
+        )}
+      </AppModal>
+
+      <AppModal
+        visible={deleteDept !== null}
+        size="sm"
+        title="确认删除部门"
+        onCancel={() => setDeleteDept(null)}
+        footer={
+          <>
+            <button type="button" className="btn" onClick={() => setDeleteDept(null)}>
+              取消
+            </button>
+            <button
+              type="button"
+              className="btn btn-danger"
+              onClick={() => {
+                if (!deleteDept) return;
+                setDepts((prev) => prev.filter((d) => d.id !== deleteDept.id));
+                onToast('已删除部门', `${deleteDept.name} (${deleteDept.id})`);
+                setDeleteDept(null);
+              }}
+            >
+              确认删除
+            </button>
+          </>
+        }
+      >
+        <p className="m-0 text-[14px] text-[var(--text-secondary)]">
+          确认删除部门 <strong>{deleteDept?.name}</strong>（{deleteDept?.id}）吗？
+        </p>
       </AppModal>
     </PageContainer>
   );

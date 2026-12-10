@@ -321,18 +321,33 @@ export const OperationLogListPage: React.FC<OperationLogListPageProps> = ({
             },
             {
               key: 'detail',
-              title: '报文',
-              width: '72px',
-              align: 'right',
+              title: '操作',
+              width: '150px',
               render: (r) => (
-                <button
-                  type="button"
-                  className="inline-flex items-center gap-1 text-[12px] text-[var(--primary)] hover:underline"
-                  onClick={() => setDetail(r)}
-                >
-                  <Eye size={12} />
-                  <span>详情</span>
-                </button>
+                <div className="table-actions">
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => setDetail(r)}
+                  >
+                    <Eye size={12} />
+                    <span>详情</span>
+                  </button>
+                  {canWrite && (
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm text-[var(--danger)]"
+                      onClick={() => {
+                        setLogs((prev) => prev.filter((item) => item.id !== r.id));
+                        setSelectedIds((prev) => prev.filter((id) => id !== r.id));
+                        onToast('已删除审计流水', r.id);
+                      }}
+                    >
+                      <Trash2 size={12} />
+                      <span>删除</span>
+                    </button>
+                  )}
+                </div>
               ),
             },
           ]}

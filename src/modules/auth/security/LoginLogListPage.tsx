@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { CheckCircle2, Download, Trash2, XCircle } from 'lucide-react';
+import { CheckCircle2, Download, Eye, Trash2, XCircle } from 'lucide-react';
 import {
   AppDrawer,
   AppTable,
@@ -170,7 +170,7 @@ export const LoginLogListPage: React.FC<LoginLogListPageProps> = ({ onToast }) =
               <th>结果</th>
               <th>返回码</th>
               <th>时间</th>
-              <th className="text-right">详情</th>
+              <th className="whitespace-nowrap">操作</th>
             </tr>
           </thead>
           <tbody>
@@ -214,14 +214,31 @@ export const LoginLogListPage: React.FC<LoginLogListPageProps> = ({ onToast }) =
                 <td>
                   <DateTimeMeta value={row.createdAt} secondary={row.traceId} />
                 </td>
-                <td className="text-right">
-                  <button
-                    type="button"
-                    className="btn btn-ghost btn-sm"
-                    onClick={() => setDetail(row)}
-                  >
-                    报文
-                  </button>
+                <td className="whitespace-nowrap">
+                  <div className="table-actions">
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => setDetail(row)}
+                    >
+                      <Eye size={12} />
+                      <span>详情</span>
+                    </button>
+                    {canWrite && (
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm text-[var(--danger)]"
+                        onClick={() => {
+                          setLogs((prev) => prev.filter((item) => item.id !== row.id));
+                          setSelectedIds((prev) => prev.filter((id) => id !== row.id));
+                          onToast('已删除登录日志', `${row.id} (@${row.username})`);
+                        }}
+                      >
+                        <Trash2 size={12} />
+                        <span>删除</span>
+                      </button>
+                    )}
+                  </div>
                 </td>
               </tr>
             ))}

@@ -59,7 +59,7 @@ export const TenantViewpointSwitcher: React.FC<{
 
       {open && (
         <div className="shell-popover-menu right-0 mt-1.5 w-48 p-1" role="menu">
-          <div className="px-2.5 py-1.5 text-[11.5px] font-semibold text-[var(--text-muted)]">
+          <div className="px-2.5 py-1.5 text-[12px] font-semibold text-[var(--text-muted)]">
             租户视角
           </div>
           {TENANT_OPTIONS.map((item) => {
@@ -69,7 +69,7 @@ export const TenantViewpointSwitcher: React.FC<{
                 type="button"
                 key={item.id}
                 role="menuitem"
-                className={`shell-menu-item justify-between text-[12.5px] ${
+                className={`shell-menu-item justify-between text-[13px] ${
                   active ? 'active' : ''
                 }`}
                 onClick={() => {

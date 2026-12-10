@@ -237,7 +237,7 @@ export const SessionListPage: React.FC<SessionListPageProps> = ({ onToast }) => 
               <th>来源 IP / 客户端</th>
               <th>登录与活跃时间</th>
               <th>状态</th>
-              <th className="text-right">操作</th>
+              <th className="whitespace-nowrap">操作</th>
             </tr>
           </thead>
           <tbody>
@@ -262,9 +262,9 @@ export const SessionListPage: React.FC<SessionListPageProps> = ({ onToast }) => 
                   <div className="flex items-center gap-2">
                     <MonitorSmartphone size={14} className="text-[var(--primary)] shrink-0" />
                     <div>
-                      <strong className="text-[12.5px] text-[var(--text-primary)]">
+                      <strong className="text-[13px] text-[var(--text-primary)]">
                         {r.nickname}{' '}
-                        <span className="mono text-[11.5px] font-normal text-[var(--text-muted)]">
+                        <span className="mono text-[12px] font-normal text-[var(--text-muted)]">
                           @{r.username}
                         </span>
                       </strong>
@@ -296,7 +296,7 @@ export const SessionListPage: React.FC<SessionListPageProps> = ({ onToast }) => 
                     <span className="status-chip ok">活跃</span>
                   )}
                 </td>
-                <td className="text-right">
+                <td className="whitespace-nowrap">
                   <div className="inline-flex items-center gap-1">
                     <button
                       type="button"
@@ -355,7 +355,7 @@ export const SessionListPage: React.FC<SessionListPageProps> = ({ onToast }) => 
             <dt>终端摘要</dt>
             <dd>{detailRow.osBrowser}</dd>
             <dt>原始 UA</dt>
-            <dd className="mono text-[11.5px]">{detailRow.userAgentRaw}</dd>
+            <dd className="mono text-[12px]">{detailRow.userAgentRaw}</dd>
             <dt>签发时间</dt>
             <dd className="mono">{detailRow.loginAt}</dd>
             <dt>过期时间</dt>

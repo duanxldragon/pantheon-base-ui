@@ -183,7 +183,7 @@ export const BaseDashboard: React.FC<BaseDashboardProps> = ({
                 <strong className="block text-[13px] text-[var(--text-primary)] truncate">
                   {card.title}
                 </strong>
-                <span className="block mono text-[11.5px] text-[var(--text-muted)] mt-0.5 truncate">
+                <span className="block mono text-[12px] text-[var(--text-muted)] mt-0.5 truncate">
                   {card.metric}
                 </span>
               </div>
@@ -225,7 +225,7 @@ export const BaseDashboard: React.FC<BaseDashboardProps> = ({
                 <th>治理域</th>
                 <th>异常项</th>
                 <th>目标对象</th>
-                <th className="text-right">处置</th>
+                <th className="whitespace-nowrap">处置</th>
               </tr>
             </thead>
             <tbody>
@@ -243,7 +243,7 @@ export const BaseDashboard: React.FC<BaseDashboardProps> = ({
                   </td>
                   <td className="font-medium text-[var(--text-primary)]">{td.issue}</td>
                   <td className="mono text-[12px]">{td.targetName}</td>
-                  <td className="text-right">
+                  <td className="whitespace-nowrap">
                     <button
                       type="button"
                       className="btn btn-ghost btn-sm"

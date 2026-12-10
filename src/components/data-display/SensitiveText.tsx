@@ -43,7 +43,7 @@ const SensitiveText: React.FC<SensitiveTextProps> = ({
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5 mono text-[12.5px]">
+    <span className="inline-flex items-center gap-1.5 mono text-[13px]">
       <span>{revealed ? value : maskSensitiveValue(value, kind)}</span>
       <button
         type="button"

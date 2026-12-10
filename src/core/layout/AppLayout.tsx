@@ -646,7 +646,7 @@ export function AppLayout<V extends string = BaseView>({
                             }`}
                           />
                           <span
-                            className={`text-[12.5px] truncate ${
+                            className={`text-[13px] truncate ${
                               item.unread
                                 ? 'font-semibold text-[var(--text-primary)]'
                                 : 'text-[var(--text-secondary)]'
@@ -936,7 +936,7 @@ export function AppLayout<V extends string = BaseView>({
                   role="menu"
                 >
                   <div className="px-2.5 py-1.5 border-b border-[var(--border-subtle)] mb-1 flex items-center justify-between gap-1">
-                    <strong className="text-[12.5px] text-[var(--text-primary)] truncate">
+                    <strong className="text-[13px] text-[var(--text-primary)] truncate">
                       {effectiveOperator}
                     </strong>
                     <small className="mono text-[11px] text-[var(--text-muted)] shrink-0">
@@ -946,7 +946,7 @@ export function AppLayout<V extends string = BaseView>({
                   <button
                     type="button"
                     role="menuitem"
-                    className="shell-menu-item text-[12.5px]"
+                    className="shell-menu-item text-[13px]"
                     onClick={() => {
                       setUserMenuOpen(false);
                       navBase('profile');
@@ -958,7 +958,7 @@ export function AppLayout<V extends string = BaseView>({
                   <button
                     type="button"
                     role="menuitem"
-                    className="shell-menu-item text-[12.5px]"
+                    className="shell-menu-item text-[13px]"
                     onClick={() => {
                       setUserMenuOpen(false);
                       navBase('securityCenter');
@@ -970,7 +970,7 @@ export function AppLayout<V extends string = BaseView>({
                   <button
                     type="button"
                     role="menuitem"
-                    className="shell-menu-item text-[12.5px]"
+                    className="shell-menu-item text-[13px]"
                     onClick={() => {
                       setUserMenuOpen(false);
                       navBase('sessionList');
@@ -982,7 +982,7 @@ export function AppLayout<V extends string = BaseView>({
                   <button
                     type="button"
                     role="menuitem"
-                    className="shell-menu-item text-[12.5px]"
+                    className="shell-menu-item text-[13px]"
                     onClick={() => {
                       setUserMenuOpen(false);
                       navBase('sysOperationLogs');
@@ -996,7 +996,7 @@ export function AppLayout<V extends string = BaseView>({
                       type="button"
                       key={item.label}
                       role="menuitem"
-                      className="shell-menu-item text-[12.5px]"
+                      className="shell-menu-item text-[13px]"
                       onClick={() => {
                         setUserMenuOpen(false);
                         item.onClick();
@@ -1009,7 +1009,7 @@ export function AppLayout<V extends string = BaseView>({
                   <button
                     type="button"
                     role="menuitem"
-                    className="shell-menu-item text-[12.5px]"
+                    className="shell-menu-item text-[13px]"
                     onClick={() => {
                       setUserMenuOpen(false);
                       onLockScreen();
@@ -1022,7 +1022,7 @@ export function AppLayout<V extends string = BaseView>({
                   <button
                     type="button"
                     role="menuitem"
-                    className="shell-menu-item danger text-[12.5px]"
+                    className="shell-menu-item danger text-[13px]"
                     onClick={() => {
                       setUserMenuOpen(false);
                       onLogout();

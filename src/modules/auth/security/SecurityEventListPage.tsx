@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Check, Download, ShieldAlert } from 'lucide-react';
+import { Check, Download, Eye, ShieldAlert, Trash2 } from 'lucide-react';
 import {
   AppTable,
   DateTimeMeta,
@@ -208,7 +208,7 @@ export const SecurityEventListPage: React.FC<SecurityEventListPageProps> = ({
                 <th>摘要</th>
                 <th>时间</th>
                 <th>状态</th>
-                <th className="text-right">操作</th>
+                <th className="whitespace-nowrap">操作</th>
               </tr>
             </thead>
             <tbody>
@@ -263,25 +263,50 @@ export const SecurityEventListPage: React.FC<SecurityEventListPageProps> = ({
                       <span className="status-chip ok">已闭环</span>
                     )}
                   </td>
-                  <td className="text-right" onClick={(e) => e.stopPropagation()}>
-                    {ev.status === 'pending' && canWrite ? (
+                  <td className="whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
+                    <div className="table-actions">
                       <button
                         type="button"
                         className="btn btn-ghost btn-sm"
                         onClick={() => {
-                          setEvents((prev) =>
-                            prev.map((item) =>
-                              item.id === ev.id ? { ...item, status: 'mitigated' } : item,
-                            ),
-                          );
-                          onToast('已确认处置', ev.eventType);
+                          setSelectedId(ev.id);
+                          if (!rail.expanded) rail.toggle();
                         }}
                       >
-                        处置
+                        <Eye size={12} />
+                        <span>详情</span>
                       </button>
-                    ) : (
-                      <span className="text-[12px] text-[var(--text-muted)]">已复核</span>
-                    )}
+                      {ev.status === 'pending' && canWrite && (
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-sm"
+                          onClick={() => {
+                            setEvents((prev) =>
+                              prev.map((item) =>
+                                item.id === ev.id ? { ...item, status: 'mitigated' } : item,
+                              ),
+                            );
+                            onToast('已确认处置', ev.eventType);
+                          }}
+                        >
+                          <Check size={12} />
+                          <span>处置</span>
+                        </button>
+                      )}
+                      {canWrite && (
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-sm text-[var(--danger)]"
+                          onClick={() => {
+                            setEvents((prev) => prev.filter((item) => item.id !== ev.id));
+                            onToast('已归档移除安全事件', ev.id);
+                          }}
+                        >
+                          <Trash2 size={12} />
+                          <span>删除</span>
+                        </button>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}
