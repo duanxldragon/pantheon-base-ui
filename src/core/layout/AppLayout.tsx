@@ -467,7 +467,9 @@ export function AppLayout<V extends string = BaseView>({
               </>
             )}
             {headerWorkspaceSwitcher}
-            <LayoutBreadcrumb view={view} onView={onView} contract={fullContract} />
+            <div className="hidden sm:block min-w-0">
+              <LayoutBreadcrumb view={view} onView={onView} contract={fullContract} />
+            </div>
           </div>
 
           {activeTopSwitch && (
@@ -539,16 +541,18 @@ export function AppLayout<V extends string = BaseView>({
             )}
 
             {publicSettings.tenantMode === 'multi' && (
-              <TenantViewpointSwitcher
-                value={tenantViewpoint}
-                onChange={(nextId) => {
-                  onTenantViewpointChange(nextId);
-                  onNotifyToast(
-                    nextId === 'platform' ? '已切回平台视角' : '已切换租户视角',
-                    nextId === 'platform' ? '全局视图' : nextId,
-                  );
-                }}
-              />
+              <div className="hidden md:block">
+                <TenantViewpointSwitcher
+                  value={tenantViewpoint}
+                  onChange={(nextId) => {
+                    onTenantViewpointChange(nextId);
+                    onNotifyToast(
+                      nextId === 'platform' ? '已切回平台视角' : '已切换租户视角',
+                      nextId === 'platform' ? '全局视图' : nextId,
+                    );
+                  }}
+                />
+              </div>
             )}
 
             <div className="relative" ref={noticeRef}>

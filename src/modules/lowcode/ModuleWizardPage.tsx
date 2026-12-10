@@ -212,7 +212,7 @@ CREATE TABLE ${tableName} (
                 key={item.n}
                 type="button"
                 onClick={() => setStep(item.n)}
-                className={`flex items-center justify-between rounded-[2px] border px-3 py-2 text-left text-[12px] transition-colors ${
+                className={`flex items-center justify-between rounded-md border px-3 py-2 text-left text-[12px] transition-colors ${
                   active
                     ? 'border-[var(--primary)] bg-[var(--primary-soft)] font-semibold text-[var(--primary)]'
                     : done
@@ -271,7 +271,7 @@ CREATE TABLE ${tableName} (
           </div>
 
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            <label className="flex items-center justify-between rounded-[2px] border border-[var(--line)] px-3 py-2">
+            <label className="flex items-center justify-between rounded-md border border-[var(--line)] px-3 py-2">
               <span className="text-[12px] font-medium">
                 自动注入多租户隔离列 (<code className="mono">tenant_id</code>)
               </span>
@@ -281,7 +281,7 @@ CREATE TABLE ${tableName} (
                 onChange={(e) => setTenantScoped(e.target.checked)}
               />
             </label>
-            <label className="flex items-center justify-between rounded-[2px] border border-[var(--line)] px-3 py-2">
+            <label className="flex items-center justify-between rounded-md border border-[var(--line)] px-3 py-2">
               <span className="text-[12px] font-medium">
                 自动挂载写操作审计中间件 (<code className="mono">OperationAudit</code>)
               </span>
@@ -477,7 +477,7 @@ CREATE TABLE ${tableName} (
             <span>菜单与 RBAC 权限种子树预览</span>
           </div>
 
-          <div className="rounded-[2px] border border-[var(--line)] bg-[var(--bg-subtle)] p-3 space-y-2 mono text-[12px]">
+          <div className="rounded-md border border-[var(--line)] bg-[var(--bg-subtle)] p-3 space-y-2 mono text-[12px]">
             <div className="flex items-center justify-between">
               <span>
                 [C 页面菜单] <strong>{moduleTitle}</strong> → {routePrefix}
@@ -570,7 +570,7 @@ CREATE TABLE ${tableName} (
             </div>
           </div>
 
-          <pre className="mono overflow-x-auto rounded-[2px] border border-[var(--line)] bg-[var(--bg-subtle)] p-3 text-[12px] leading-relaxed">
+          <pre className="mono overflow-x-auto rounded-md border border-[var(--line)] bg-[var(--bg-subtle)] p-3 text-[12px] leading-relaxed">
             {generatedPreview}
           </pre>
         </div>
@@ -586,7 +586,7 @@ CREATE TABLE ${tableName} (
             {datasources.map((ds) => (
               <div
                 key={ds.id}
-                className="rounded-[2px] border border-[var(--line)] p-2.5 space-y-2"
+                className="rounded-md border border-[var(--line)] p-2.5 space-y-2"
               >
                 <div className="flex items-center justify-between">
                   <div>

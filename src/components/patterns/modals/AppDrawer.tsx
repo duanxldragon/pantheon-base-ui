@@ -54,7 +54,7 @@ const AppDrawer: React.FC<AppDrawerProps> = ({
         </header>
         {children}
         {footer ? (
-          <footer className="min-h-[54px] px-4 py-2.5 border-t border-[#e6ebf2] flex items-center justify-end gap-2 bg-[#f8fafc] shrink-0">
+          <footer className="min-h-[54px] px-4 py-2.5 border-t border-[var(--border)] flex items-center justify-end gap-2 bg-[var(--surface-subtle)] shrink-0">
             {footer}
           </footer>
         ) : null}

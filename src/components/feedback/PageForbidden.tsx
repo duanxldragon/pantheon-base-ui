@@ -17,9 +17,9 @@ const PageForbidden: React.FC<PageForbiddenProps> = ({
   onBackHome,
 }) => (
   <PageContainer>
-    <div className="panel p-10 my-6 flex flex-col items-center text-center max-w-[560px] mx-auto">
-      <div className="w-14 h-14 rounded-2xl bg-[#fef3f2] text-[#d92d20] grid place-items-center mb-4">
-        <ShieldOff size={28} />
+    <div className="panel p-8 my-6 flex flex-col items-center text-center max-w-[540px] mx-auto">
+      <div className="w-12 h-12 rounded-lg bg-[var(--danger-bg)] text-[var(--danger)] border border-[var(--danger-border)] grid place-items-center mb-4">
+        <ShieldOff size={24} />
       </div>
       <span className="status-chip danger mb-2">HTTP 403 Forbidden · RBAC 权限边界拦截</span>
       <h2 className="text-[20px] font-bold m-0">当前角色无权访问此受保护页面</h2>

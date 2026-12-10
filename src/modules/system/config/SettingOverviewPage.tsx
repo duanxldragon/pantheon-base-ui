@@ -217,7 +217,7 @@ export const SettingOverviewPage: React.FC<SettingOverviewPageProps> = ({
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] bg-[var(--primary-soft)]">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[var(--primary-soft)]">
                   {GROUP_ICONS[group.key]}
                 </span>
                 <div>
@@ -235,7 +235,7 @@ export const SettingOverviewPage: React.FC<SettingOverviewPageProps> = ({
               />
             </div>
 
-            <div className="mt-3 rounded-[2px] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-[12px] text-[var(--muted)]">
+            <div className="mt-3 rounded-md bg-[var(--bg-subtle)] px-2.5 py-1.5 text-[12px] text-[var(--muted)]">
               {group.summary(settings)}
             </div>
 

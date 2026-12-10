@@ -146,7 +146,7 @@ export const SettingGroupPage: React.FC<SettingGroupPageProps> = ({
                   key={g.key}
                   type="button"
                   onClick={() => onChangeGroup(g.key)}
-                  className={`flex w-full items-center justify-between rounded-[2px] px-2.5 py-2 text-left text-[12px] transition-colors ${
+                  className={`flex w-full items-center justify-between rounded-md px-2.5 py-2 text-left text-[12px] transition-colors ${
                     active
                       ? 'bg-[var(--primary-soft)] font-semibold text-[var(--primary)]'
                       : 'text-[var(--ink-2)] hover:bg-[var(--bg-hover)]'
@@ -203,7 +203,7 @@ export const SettingGroupPage: React.FC<SettingGroupPageProps> = ({
                     onChange={(e) => setFooterText(e.target.value)}
                   />
                 </label>
-                <label className="flex items-center justify-between rounded-[2px] border border-[var(--line)] px-3 py-2 md:col-span-2">
+                <label className="flex items-center justify-between rounded-md border border-[var(--line)] px-3 py-2 md:col-span-2">
                   <div>
                     <div className="text-[12px] font-medium text-[var(--ink)]">
                       启用顶部多页签栏 (<code className="mono">sys.site.enable_tab_bar</code>)
@@ -243,7 +243,7 @@ export const SettingGroupPage: React.FC<SettingGroupPageProps> = ({
                     placeholder="已加密托管 [ENCRYPTED:v2]，留空保持不变"
                   />
                 </div>
-                <label className="flex items-center justify-between rounded-[2px] border border-[var(--line)] px-3 py-2 md:col-span-2">
+                <label className="flex items-center justify-between rounded-md border border-[var(--line)] px-3 py-2 md:col-span-2">
                   <span className="text-[12px] font-medium text-[var(--ink)]">
                     高权限管理员登录强制校验 TOTP MFA (<code className="mono">sys.security.mfa_enforced_admin</code>)
                   </span>
@@ -301,7 +301,7 @@ export const SettingGroupPage: React.FC<SettingGroupPageProps> = ({
                     <option value="single">单租户精简模式 (隐藏顶栏租户切换器)</option>
                   </select>
                 </label>
-                <label className="flex items-center justify-between rounded-[2px] border border-[var(--line)] px-3 py-2 self-end">
+                <label className="flex items-center justify-between rounded-md border border-[var(--line)] px-3 py-2 self-end">
                   <span className="text-[12px] font-medium text-[var(--ink)]">
                     启用部门与岗位组织架构 (<code className="mono">sys.org.enabled</code>)
                   </span>

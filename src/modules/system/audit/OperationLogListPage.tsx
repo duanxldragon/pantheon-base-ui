@@ -361,7 +361,7 @@ export const OperationLogListPage: React.FC<OperationLogListPageProps> = ({
       >
         {detail && (
           <div className="space-y-3 text-[12px]">
-            <div className="grid grid-cols-2 gap-2 rounded-[2px] border border-[var(--line)] bg-[var(--bg-subtle)] p-3">
+            <div className="grid grid-cols-2 gap-2 rounded-md border border-[var(--line)] bg-[var(--bg-subtle)] p-3">
               <div>
                 <div className="text-[11px] text-[var(--muted-2)]">Trace ID</div>
                 <div className="mono font-medium">{detail.traceId}</div>
@@ -384,7 +384,7 @@ export const OperationLogListPage: React.FC<OperationLogListPageProps> = ({
               <div className="mb-1 font-semibold text-[var(--ink)]">
                 脱敏请求载荷 (Request Body)
               </div>
-              <pre className="mono overflow-x-auto rounded-[2px] border border-[var(--line)] bg-[var(--bg-subtle)] p-2.5 text-[11px]">
+              <pre className="mono overflow-x-auto rounded-md border border-[var(--line)] bg-[var(--bg-subtle)] p-2.5 text-[11px]">
                 {detail.requestSanitized}
               </pre>
             </div>
@@ -393,7 +393,7 @@ export const OperationLogListPage: React.FC<OperationLogListPageProps> = ({
               <div className="mb-1 font-semibold text-[var(--ink)]">
                 响应摘要 (Response Body)
               </div>
-              <pre className="mono overflow-x-auto rounded-[2px] border border-[var(--line)] bg-[var(--bg-subtle)] p-2.5 text-[11px]">
+              <pre className="mono overflow-x-auto rounded-md border border-[var(--line)] bg-[var(--bg-subtle)] p-2.5 text-[11px]">
                 {detail.responseSanitized}
               </pre>
             </div>

@@ -62,7 +62,7 @@ const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
                   style={{ backgroundColor: item.accent }}
                 />
                 <span className="flex-1 min-w-0 text-left">
-                  <strong className="block text-[13px] font-medium text-[#151e2e]">
+                  <strong className="block text-[13px] font-medium text-[var(--text-primary)]">
                     {item.label}
                   </strong>
                   <small className="block text-[11px] text-[var(--text-secondary)] truncate">

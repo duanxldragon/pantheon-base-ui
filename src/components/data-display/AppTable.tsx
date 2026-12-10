@@ -124,7 +124,7 @@ function AppTable<T = never>({
               <tr>
                 <td
                   colSpan={columns.length}
-                  className="py-6 text-center text-[12px] text-[var(--muted-2)]"
+                  className="py-10 text-center text-[13px] text-[var(--text-muted)]"
                 >
                   {emptyText}
                 </td>
@@ -152,9 +152,43 @@ function AppTable<T = never>({
     );
   }
 
+  const childArray = React.Children.toArray(children);
+  let headerColCount = 1;
+  for (const child of childArray) {
+    if (React.isValidElement<{ children?: React.ReactNode }>(child) && child.type === 'thead') {
+      const tr = React.Children.toArray(child.props.children).find(
+        (c) => React.isValidElement(c) && c.type === 'tr',
+      );
+      if (React.isValidElement<{ children?: React.ReactNode }>(tr)) {
+        headerColCount = Math.max(1, React.Children.toArray(tr.props.children).length);
+      }
+    }
+  }
+
+  const enhancedChildren = childArray.map((child) => {
+    if (React.isValidElement<{ children?: React.ReactNode }>(child) && child.type === 'tbody') {
+      const rows = React.Children.toArray(child.props.children).filter(Boolean);
+      if (rows.length === 0) {
+        return React.cloneElement(
+          child,
+          undefined,
+          <tr>
+            <td
+              colSpan={headerColCount}
+              className="py-10 text-center text-[13px] text-[var(--text-muted)]"
+            >
+              {emptyText}
+            </td>
+          </tr>,
+        );
+      }
+    }
+    return child;
+  });
+
   return (
     <div className={className ? `data-table-wrap ${className}` : 'data-table-wrap'}>
-      <table className="data-table">{children}</table>
+      <table className="data-table">{enhancedChildren}</table>
     </div>
   );
 }
