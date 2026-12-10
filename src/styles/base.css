@@ -269,6 +269,33 @@
   font-weight: 600;
 }
 
+.subnav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.subnav button.subnav-group-btn.active-parent {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.subnav-l3 {
+  margin: 1px 0 4px 10px;
+  padding-left: 10px;
+  border-left: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.subnav-l3 button {
+  font-size: 12px;
+  min-height: 31px;
+  padding: 5px 9px;
+  border-radius: 5px;
+}
+
 .sidebar-foot {
   padding: 14px 16px;
   border-top: 1px solid var(--border-subtle);

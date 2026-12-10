@@ -67,6 +67,19 @@ export interface KpiItem {
   tone?: Tone;
 }
 
+export interface NavLeafItem<V extends string = BaseView> {
+  label: string;
+  view: V;
+  pagePermission?: string;
+}
+
+export interface NavSubItem<V extends string = BaseView> {
+  label: string;
+  view: V;
+  pagePermission?: string;
+  children?: Array<NavLeafItem<V>>;
+}
+
 export interface NavItem<V extends string = BaseView> {
   label: string;
   view: V;
@@ -74,7 +87,7 @@ export interface NavItem<V extends string = BaseView> {
   sectionHeader?: string;
   layer?: PantheonLayer;
   pagePermission?: string;
-  children?: Array<{ label: string; view: V; pagePermission?: string }>;
+  children?: Array<NavSubItem<V>>;
 }
 
 export interface NotificationItem<V extends string = BaseView> {

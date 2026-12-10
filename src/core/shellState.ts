@@ -51,13 +51,17 @@ export interface PublicSiteSettings {
 const LAYOUT_MODE_KEY = 'pantheon_shell_layout_mode';
 const LOCALE_KEY = 'pantheon_shell_locale';
 
-let defaultBrand: Pick<PublicSiteSettings, 'siteName' | 'footerText'> = {
+let defaultBrand: Pick<PublicSiteSettings, 'siteName' | 'footerText'> & {
+  enableTabBar?: boolean;
+} = {
   siteName: 'Pantheon Base',
   footerText: 'Pantheon Base · Enterprise Foundation Admin UI',
+  enableTabBar: true,
 };
 
 let publicSettingsState: PublicSiteSettings = {
-  ...defaultBrand,
+  siteName: defaultBrand.siteName,
+  footerText: defaultBrand.footerText,
   enableTabBar: true,
   tenantMode: 'multi',
   orgEnabled: true,
@@ -81,14 +85,23 @@ function emit() {
 }
 
 export function configureDefaultSiteBrand(
-  brand: Pick<PublicSiteSettings, 'siteName' | 'footerText'>,
+  brand: Pick<PublicSiteSettings, 'siteName' | 'footerText'> & {
+    enableTabBar?: boolean;
+  },
 ) {
   const unchanged =
     publicSettingsState.siteName === defaultBrand.siteName &&
     publicSettingsState.footerText === defaultBrand.footerText;
-  defaultBrand = { ...brand };
+  defaultBrand = { ...defaultBrand, ...brand };
   if (unchanged) {
-    publicSettingsState = { ...publicSettingsState, ...brand };
+    publicSettingsState = {
+      ...publicSettingsState,
+      siteName: brand.siteName,
+      footerText: brand.footerText,
+      ...(typeof brand.enableTabBar === 'boolean'
+        ? { enableTabBar: brand.enableTabBar }
+        : {}),
+    };
     emit();
   }
 }
